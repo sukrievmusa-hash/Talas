@@ -814,8 +814,8 @@ function openAd(id){
         <h3 class="dtt">${esc(a.title)}</h3>
         <div class="tags">${a.location?`<span class="tag">📍 ${esc(a.location)}</span>`:""}<span class="tag">🕒 ${ago(a.created_at)}</span><span class="tag">👁 ${a.views||0}</span><span class="tag">ID ${a.id}</span></div>
         ${mine ? `<div class="ownline">Это ваше объявление. Управлять им можно в «Профиль → Активные».</div>` : `<div class="acts">
-          <a class="btn btn-main" href="tel:+${a.phone}">📞 Позвонить</a>
-          ${a.whatsapp?`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${a.phone}?text=${waText}">Написать в WhatsApp</a>`:`<button class="btn btn-soft" id="copyPh">Скопировать номер</button>`}
+          <a class="btn btn-main" data-ct="call" data-ctid="${a.id}" href="tel:+${a.phone}">📞 Позвонить</a>
+          ${a.whatsapp?`<a class="btn btn-wa" data-ct="wa" data-ctid="${a.id}" target="_blank" rel="noopener" href="https://wa.me/${a.phone}?text=${waText}">Написать в WhatsApp</a>`:`<button class="btn btn-soft" id="copyPh">Скопировать номер</button>`}
         </div>
         <div class="phone-line">${showPhone(a.phone)}</div>`}
         <div class="sm-acts">
@@ -1104,6 +1104,23 @@ document.querySelectorAll(".sheet").forEach(s => s.addEventListener("click", e =
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheets(); });
 window.addEventListener("hashchange", openFromHash);
 
+/* ---------- статистика: один заход в день с одного браузера, без личных данных ---------- */
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-ct]"); if (!c) return;
+  const id = +c.dataset.ctid, a = byId(id); if (a && ME && a.user_id === ME.id) return;
+  rpc("alabasy_contact", {p_id: id, p_kind: c.dataset.ct}).catch(() => {});
+});
+(function(){
+  try{
+    let v = store.get("alabasy_vid", null);
+    if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36)); store.set("alabasy_vid", v); }
+    const day = new Date().toISOString().slice(0, 10);
+    if (store.get("alabasy_hit", "") === day) return;
+    const q = new URLSearchParams(location.search).get("s"), ref = (document.referrer || "").toLowerCase();
+    const src = q || (/t\.me|telegram/.test(ref) ? "telegram" : /whatsapp|wa\.me/.test(ref) ? "whatsapp" : /instagram/.test(ref) ? "instagram" : /google|yandex|bing/.test(ref) ? "поиск" : /tiktok/.test(ref) ? "tiktok" : ref && !ref.includes(location.host) ? "другой сайт" : "");
+    rpc("alabasy_hit", {p_vid: v, p_src: src}).then(() => store.set("alabasy_hit", day)).catch(() => {});
+  }catch(e){}
+})();
 loadMe().then(() => { render(); loadMy().then(() => { if (view !== "home") render(); }); });
 refresh();
 }
