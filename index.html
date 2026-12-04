@@ -120,6 +120,10 @@ body[data-view=home] #vHome,body[data-view=fav] #vFav,body[data-view=profile] #v
 .bd{padding:10px 11px 12px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
 .tt{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;word-wrap:break-word}
 .pr{font-weight:800;font-size:18px;margin-top:4px}
+.ad{container-type:inline-size}
+.new{max-width:calc(100% - 58px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.new .sh{display:none}
+@container (max-width:200px){.new.rec .lg{display:none}.new.rec .sh{display:inline}.ad .pr{font-size:16px}.ad .tt{font-size:14px}}
 .sm{font-size:12.5px;color:var(--muted);margin-top:auto;padding-top:6px}
 .rows{display:flex;flex-direction:column;gap:10px}
 .row{display:grid;grid-template-columns:128px minmax(0,1fr);background:var(--card);border-radius:var(--r);overflow:hidden;position:relative;cursor:pointer}
@@ -536,7 +540,7 @@ let ME = null, authMode = "login", afterAuth = null, newAva = undefined;
 
 /* ---------- utils ---------- */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money = p => p == null ? "Договорная" : p === 0 ? "Бесплатно" : p.toLocaleString("ru-RU").replace(/,/g, " ") + " ₸";
+const money = p => p == null ? "Договорная" : p === 0 ? "Бесплатно" : p.toLocaleString("ru-RU").replace(/,/g, " ") + "\u00a0₸";
 const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 function dayLabel(d){
   const t = startOfDay(new Date(d)), today = startOfDay(new Date());
@@ -630,7 +634,7 @@ function photoHtml(a){
 const heartBtn = a => `<button class="heart ${favs().includes(a.id)?"on":""}" data-fav="${a.id}" aria-label="В избранное">${HEART}</button>`;
 const meta = a => `${a.location?esc(a.location)+"<br>":""}${ago(a.created_at)}`;
 const isTop = a => !!(a.promo_until && new Date(a.promo_until) > Date.now());
-const flag = a => a.rec ? '<span class="new rec">⭐ Рекомендуем</span>' : isTop(a) ? '<span class="new top">🔝 Топ</span>' : isNew(a) ? '<span class="new">Новое</span>' : "";
+const flag = a => a.rec ? '<span class="new rec">⭐<span class="lg"> Рекомендуем</span><span class="sh"> Совет</span></span>' : isTop(a) ? '<span class="new top">🔝 Топ</span>' : isNew(a) ? '<span class="new">Новое</span>' : "";
 function card(a){
   return `<article class="ad" data-id="${a.id}"><div class="ph">${photoHtml(a)}${flag(a)}${heartBtn(a)}</div>
     <div class="bd"><div class="tt">${esc(a.title)}</div><div class="pr">${money(a.price)}</div><div class="sm">${meta(a)}</div></div></article>`;
@@ -826,8 +830,8 @@ function openAd(id){
   $("#dHead").textContent = c.e + " " + c.n + (subName(a) ? " › " + subName(a) : "");
   $("#dBody").innerHTML = `<div class="dgrid">
     <div class="dleft">
-      <div class="gw"><div class="gal" id="gal">${gal}</div>
-        ${n>1?`<button class="arr l" id="pv" aria-label="Назад">‹</button><button class="arr r" id="nx" aria-label="Вперёд">›</button><span class="gcnt" id="gc">1 / ${n}</span>`:""}
+      <div class="gw"><div style="position:relative"><div class="gal" id="gal">${gal}</div>
+        ${n>1?`<button class="arr l" id="pv" aria-label="Назад">‹</button><button class="arr r" id="nx" aria-label="Вперёд">›</button><span class="gcnt" id="gc">1 / ${n}</span>`:""}</div>
         ${n>1?`<div class="thumbs" id="th">${a.photos.map((p,i)=>`<button class="${i?"":"on"}" data-i="${i}"><img src="${esc(p)}" alt=""></button>`).join("")}</div>`:""}
       </div>
       ${a.description?`<div class="box dsc"><h3>Описание</h3><p>${esc(a.description)}</p></div>`:""}
