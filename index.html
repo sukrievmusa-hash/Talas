@@ -65,12 +65,17 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @media(max-width:699px){body:not([data-view=home]) .top{display:none}}
 
 /* bottom tabs */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
 @media(min-width:700px){.tabs{display:none}}
 .tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--muted);padding:4px 0;position:relative}
 .tabs button.on{color:var(--brand-t);font-weight:700}
 .tabs .favn{position:absolute;top:-1px;left:calc(50% + 6px)}
-.tabs .plus{color:var(--acc)}
+.tabs button{font-size:11px;white-space:nowrap}
+.myseg{display:flex;gap:6px;background:var(--line);padding:4px;border-radius:12px;margin-bottom:12px}.myseg button{flex:1;border:0;background:none;border-radius:9px;padding:10px;font-weight:600;font-size:14px;color:var(--muted)}.myseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs .plus{color:var(--acc);font-weight:700;overflow:visible}
+.tabs .plus .pc{width:58px;height:58px;margin-top:-30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(242,107,33,.45);border:4px solid var(--card)}
+.tabs .plus .pc svg{width:30px;height:30px;stroke-width:2.6}
+.tabs .plus:active .pc{transform:scale(.94)}
 
 /* views */
 .view{display:none}
@@ -359,7 +364,8 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
 <nav class="tabs" aria-label="Разделы">
   <button data-tab="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
   <button data-tab="fav"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9.1C1 8.5 3 5 6.4 5c2 0 3.6 1.1 4.6 2.7h2C14 6.1 15.6 5 17.6 5 21 5 23 8.5 21.3 11.9 19 16.4 12 21 12 21z"/></svg>Избранное<span class="favn" hidden></span></button>
-  <button class="plus" id="postTab"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>Создать</button>
+  <button class="plus" id="postTab" aria-label="Создать объявление"><span class="pc"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Создать</button>
+  <button data-tab="mine" id="myTab"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Мои</button>
   <button data-tab="profile"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Профиль</button>
 </nav>
 
@@ -754,7 +760,10 @@ function renderList(){
   if (!ME){ L.innerHTML = empty("🔐", "Войдите, чтобы видеть свои объявления."); return; }
   if (!MY){ L.innerHTML = `<div class="skel" style="aspect-ratio:auto;height:120px"></div>`; return; }
   const arr = MY.filter(a => isAct(a) === want).sort((x, y) => (y.status === "pending") - (x.status === "pending") || (y.status === "rejected") - (x.status === "rejected"));
-  L.innerHTML = `<div class="rows">${arr.length ? arr.map(myCard).join("") : empty("📭", want ? "У вас нет активных объявлений." : "Здесь будут снятые и истёкшие объявления.", want)}</div>`;
+  const all = MY.filter(isAct).length, offN = MY.length - all;
+  $("#listTitle").textContent = "Мои объявления";
+  const seg = `<div class="myseg"><button data-go="mine" class="${want?"on":""}">Активные · ${all}</button><button data-go="off" class="${want?"":"on"}">Неактивные · ${offN}</button></div>`;
+  L.innerHTML = seg + `<div class="rows">${arr.length ? arr.map(myCard).join("") : empty("📭", want ? "У вас нет активных объявлений." : "Здесь будут снятые и истёкшие объявления.", want)}</div>`;
 }
 function updateBadges(){
   const n = favs().map(byId).filter(Boolean).length;
@@ -766,7 +775,7 @@ function render(){
 }
 function setView(v, keepScroll){
   view = v; document.body.dataset.view = v; shown = PAGE;
-  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === (v === "list" ? (listKind === "seller" ? "home" : "profile") : v)));
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === (v === "list" ? (listKind === "seller" ? "home" : listKind === "mine" || listKind === "off" ? "mine" : "profile") : v)));
   render(); if (!keepScroll) window.scrollTo(0, 0);
   if ((v === "profile" || v === "list") && ME) loadMy().then(() => { if (view === v) render(); });
 }
@@ -1049,7 +1058,7 @@ function fillSubSel(){
   $("#subSel").innerHTML = has ? `<option value="">— выберите —</option>` + c.s.map(([id, n]) => `<option value="${id}">${n}</option>`).join("") : "";
 }
 $("#catSel").onchange = fillSubSel;
-document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => setView(b.dataset.tab));
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.tab === "mine"){ if (!ME) return openAuth("login", "Войдите, чтобы видеть свои объявления."); listKind = "mine"; setView("list"); } else setView(b.dataset.tab); });
 $("#postTop").onclick = $("#postTab").onclick = $("#pPost").onclick = openPost;
 $("#logo").onclick = e => { e.preventDefault(); $("#q").value = ""; cat = "all"; sub = "all"; setView("home"); };
 $("#cats").onclick = e => { const b = e.target.closest(".cat"); if (!b) return; if (b.dataset.c === "all") openCatSheet(); else setCat(b.dataset.c); };
