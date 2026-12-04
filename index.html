@@ -237,6 +237,10 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
 .mya .d{color:var(--danger)}
 .st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--brand-t);align-self:flex-start}
 .st.off{background:var(--line);color:var(--muted)}
+.st.wait{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line)}
+.modnote{margin:0 11px 10px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);font-size:14px;line-height:1.4}
+.modnote b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.modnote.bad{border-color:var(--danger)}
 .mycard{background:var(--card);border-radius:var(--r);overflow:hidden}
 .mycard .row{border-radius:0}
 .ownline{background:var(--soft);border-radius:10px;padding:12px;font-size:15px}
@@ -473,8 +477,9 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
         Нельзя: алкоголь, свинина, табак и насвай, кредиты под процент, азартные игры, краденое и всё запрещённое законом. Пишите честно — без обмана и скрытых недостатков. На такие объявления жалуются, и они пропадают.
       </div>
       <label class="check"><input type="checkbox" name="agree" required> Моё объявление честное и не нарушает правила</label>
+      <div class="ownline" style="margin-top:0">⏳ Перед публикацией объявление проверяет модератор — обычно в течение дня. Если что-то не так, напишем причину в вашем профиле.</div>
       <div class="err" id="err"></div>
-      <button class="btn btn-acc" id="submit" type="submit" style="padding:15px;font-size:17px">Опубликовать бесплатно</button>
+      <button class="btn btn-acc" id="submit" type="submit" style="padding:15px;font-size:17px">Отправить на проверку</button>
     </form>
   </div>
 </div></div>
@@ -617,12 +622,16 @@ function row(a, extra = ""){
     <div class="bd"><div class="tt">${esc(a.title)}</div><div class="pr">${money(a.price)}</div><div class="sm">${extra || meta(a)}</div></div>${heartBtn(a)}</article>`;
 }
 function myCard(a){
-  const st = a.active ? `<span class="st">Активно</span>` : `<span class="st off">${a.blocked ? "Скрыто по жалобам" : "Срок истёк"}</span>`;
-  const canRenew = !a.blocked && Date.now() - new Date(a.created_at) > 864e5;
+  const pend = a.status === "pending", rej = a.status === "rejected";
+  const st = pend ? `<span class="st wait">⏳ На проверке</span>` : rej ? `<span class="st off">Не прошло проверку</span>`
+    : a.active ? `<span class="st">Активно</span>` : `<span class="st off">${a.blocked ? "Скрыто по жалобам" : "Срок истёк"}</span>`;
+  const canRenew = a.status === "approved" && !a.blocked && Date.now() - new Date(a.created_at) > 864e5;
+  const note = rej ? `<div class="modnote bad"><b>Причина отказа</b>${esc(a.mod_comment || "Не соответствует правилам")}</div>`
+    : pend ? `<div class="modnote"><b>Проверяем</b>Объявление появится на базаре после проверки — обычно в течение дня.</div>` : "";
   return `<div class="mycard"><div class="row" ${a.active?`data-id="${a.id}"`:""} style="cursor:${a.active?"pointer":"default"}"><div class="ph">${photoHtml(a)}</div>
     <div class="bd">${st}<div class="tt">${esc(a.title)}</div><div class="pr">${money(a.price)}</div>
-    <div class="sm">👁 ${plural(a.views||0,"просмотр","просмотра","просмотров")} · ${ago(a.created_at)}</div></div></div>
-    <div class="mya">${canRenew?`<button data-renew="${a.id}">↑ ${a.active?"Поднять наверх":"Продлить на 30 дней"}</button>`:""}<button class="d" data-del="${a.id}">🗑 Удалить</button></div></div>`;
+    <div class="sm">👁 ${plural(a.views||0,"просмотр","просмотра","просмотров")} · ${ago(a.created_at)}</div></div></div>${note}
+    <div class="mya">${rej||pend?`<button data-fix="${a.id}">✎ ${rej?"Исправить и отправить снова":"Изменить"}</button>`:""}${canRenew?`<button data-renew="${a.id}">↑ ${a.active?"Поднять наверх":"Продлить на 30 дней"}</button>`:""}<button class="d" data-del="${a.id}">🗑 Удалить</button></div></div>`;
 }
 const empty = (e, t, btn) => `<div class="empty"><div class="e">${e}</div>${t}${btn?`<br><br><button class="btn btn-acc" data-act="post">+ Подать объявление</button>`:""}</div>`;
 
@@ -699,13 +708,14 @@ function renderFav(){
   $("#favTitle").textContent = `Объявления (${fv.length})`;
   $("#favList").innerHTML = fv.length ? fv.map(a => row(a)).join("") : empty("♡", "Нажмите на сердечко у объявления — оно появится здесь.");
 }
+const isAct = a => a.active || a.status === "pending";
 function renderProfile(){
   $("#pAva").innerHTML = ava(ME, 76) + (ME ? `<span class="cam">📷</span>` : "");
   $("#pHello").textContent = ME ? `Привет, ${ME.name}!` : "Привет!";
   $("#pSub").textContent = ME ? `ID: ${ME.id} · ${showPhone(ME.phone)}` : "Войдите или зарегистрируйтесь по номеру телефона, чтобы подавать объявления.";
   $("#pGuest").hidden = !!ME; $("#pUser").hidden = !ME; $("#pMine").hidden = !ME; $("#pSet").hidden = !ME; $("#logout").hidden = !ME;
   const my = MY || [];
-  $("#nAct").textContent = my.filter(a => a.active).length; $("#nOff").textContent = my.filter(a => !a.active).length;
+  $("#nAct").textContent = my.filter(isAct).length; $("#nOff").textContent = my.filter(a => !isAct(a)).length;
   $("#nFav").textContent = favs().map(byId).filter(Boolean).length;
   $("#nRec").textContent = getHist().filter(h => byId(h.id)).length;
 }
@@ -736,7 +746,7 @@ function renderList(){
   $("#listTitle").textContent = want ? "Активные" : "Неактивные";
   if (!ME){ L.innerHTML = empty("🔐", "Войдите, чтобы видеть свои объявления."); return; }
   if (!MY){ L.innerHTML = `<div class="skel" style="aspect-ratio:auto;height:120px"></div>`; return; }
-  const arr = MY.filter(a => a.active === want);
+  const arr = MY.filter(a => isAct(a) === want).sort((x, y) => (y.status === "pending") - (x.status === "pending") || (y.status === "rejected") - (x.status === "rejected"));
   L.innerHTML = `<div class="rows">${arr.length ? arr.map(myCard).join("") : empty("📭", want ? "У вас нет активных объявлений." : "Здесь будут снятые и истёкшие объявления.", want)}</div>`;
 }
 function updateBadges(){
@@ -955,6 +965,19 @@ async function saveProfile(e){
 /* ---------- подача ---------- */
 function openPost(){
   if (!ME) return openAuth("reg", "Чтобы подать объявление, зарегистрируйтесь по номеру — это бесплатно и займёт минуту. Уже есть профиль? Нажмите «Вход».", openPost);
+  if (editId !== null){ $("#form").reset(); photos = []; fillSubSel(); setPriceMode("sum"); editId = null; }
+  $("#post .phead h2").textContent = "Новое объявление";
+  renderPhotos(); $("#err").textContent = ""; $("#postPhone").textContent = showPhone(ME.phone); openSheet("#post");
+}
+let editId = null;
+function openFix(id){
+  const a = (MY || []).find(x => x.id === id); if (!a) return;
+  const f = $("#form"); editId = id; f.reset();
+  f.title.value = a.title; f.category.value = a.category; fillSubSel(); f.sub.value = a.sub || "";
+  f.location.value = a.location || ""; f.description.value = a.description || ""; f.whatsapp.checked = a.whatsapp !== false; f.agree.checked = false;
+  photos = (a.photos || []).map(u => ({url: u, remote: true}));
+  if (a.price === null) setPriceMode("dog"); else if (a.price === 0) setPriceMode("free"); else { setPriceMode("sum"); f.price.value = a.price; }
+  $("#post .phead h2").textContent = "Исправить объявление";
   renderPhotos(); $("#err").textContent = ""; $("#postPhone").textContent = showPhone(ME.phone); openSheet("#post");
 }
 function renderPhotos(){
@@ -988,17 +1011,22 @@ async function submit(e){
   const btn = $("#submit"); btn.disabled = true;
   try{
     const urls = [];
-    for (let i = 0; i < photos.length; i++){ btn.textContent = `Загружаю фото ${i+1} из ${photos.length}…`; urls.push(await uploadBlob(photos[i].blob)); }
-    btn.textContent = "Публикую…";
-    const id = await rpc("alabasy_post_ad", {p_token: token(), p_title: title, p_category: f.category.value, p_sub: f.sub.value || null, p_price: price,
-      p_location: f.location.value.trim() || null, p_description: f.description.value.trim() || null, p_whatsapp: f.whatsapp.checked, p_photos: urls});
-    f.reset(); fillSubSel(); photos = []; setPriceMode("sum");
-    toast("Готово! Объявление опубликовано 🎉");
-    ADS = await loadAds(); fillLocs(); cat = "all"; sub = "all"; MY = null; loadMy(); render(); closeSheets(); openAd(id);
+    for (let i = 0; i < photos.length; i++){
+      if (photos[i].remote){ urls.push(photos[i].url); continue; }
+      btn.textContent = `Загружаю фото ${i+1} из ${photos.length}…`; urls.push(await uploadBlob(photos[i].blob));
+    }
+    btn.textContent = "Отправляю…";
+    const args = {p_token: token(), p_title: title, p_category: f.category.value, p_sub: f.sub.value || null, p_price: price,
+      p_location: f.location.value.trim() || null, p_description: f.description.value.trim() || null, p_whatsapp: f.whatsapp.checked, p_photos: urls};
+    if (editId !== null){ if (!(await rpc("alabasy_edit_ad", {...args, p_id: editId}))) throw new Error("Объявление не найдено"); }
+    else await rpc("alabasy_post_ad", args);
+    f.reset(); fillSubSel(); photos = []; setPriceMode("sum"); editId = null;
+    toast("Отправлено на проверку ⏳ Результат — в профиле");
+    MY = null; closeSheets(); listKind = "mine"; setView("list");
   }catch(ex){
     if (/войдите/.test(ex.message)){ needAuthAgain(); return; }
     err.textContent = /limit/.test(ex.message) ? "Можно не больше 5 объявлений в сутки." : "Не получилось: " + errText(ex);
-  }finally{ btn.disabled = false; btn.textContent = "Опубликовать бесплатно"; }
+  }finally{ btn.disabled = false; btn.textContent = "Отправить на проверку"; }
 }
 function setPriceMode(m){
   priceMode = m;
@@ -1042,6 +1070,7 @@ $("main").addEventListener("click", e => {
   if (e.target.closest("[data-act=post]")){ openPost(); return; }
   const au = e.target.closest("[data-auth]"); if (au){ openAuth(au.dataset.auth); return; }
   const rn = e.target.closest("[data-renew]"); if (rn){ renew(+rn.dataset.renew); return; }
+  const fx = e.target.closest("[data-fix]"); if (fx){ openFix(+fx.dataset.fix); return; }
   const dl = e.target.closest("[data-del]"); if (dl){ delAd(+dl.dataset.del); return; }
   const g = e.target.closest("[data-go]");
   if (g){
