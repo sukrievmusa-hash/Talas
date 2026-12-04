@@ -255,6 +255,12 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
 .clist .mi>span:first-child{display:flex;align-items:center;gap:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/app-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Талас Базар">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body data-view="home">
 
@@ -333,6 +339,7 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
     </div>
     <div class="mh">Другое</div>
     <div class="menu">
+      <button class="mi" data-install><span>📲 Установить приложение</span><span class="r">›</span></button>
       <button class="mi" data-go="rules"><span>Правила базара</span><span class="r">›</span></button>
       <a class="mi" href="https://wa.me/77075269442" target="_blank" rel="noopener"><span>Помощь — написать Мусе</span><span class="r">›</span></a>
     </div>
@@ -1123,6 +1130,46 @@ document.addEventListener("click", e => {
 })();
 loadMe().then(() => { render(); loadMy().then(() => { if (view !== "home") render(); }); });
 refresh();
+}
+</script>
+
+<div id="inst" class="inst" hidden>
+  <div class="ib2"><img src="icons/app-192.png" alt=""><div><b>Талас Базар</b><span>Установите на телефон — откроется одним нажатием, как приложение</span></div></div>
+  <div class="ib3"><button id="instGo">Установить</button><button id="instNo" aria-label="Закрыть">×</button></div>
+</div>
+<div id="iosTip" class="inst" hidden style="display:block">
+  <b>Как установить на iPhone</b><br>1. Нажмите «Поделиться» <span style="font-size:18px">⎋</span> внизу Safari<br>2. Выберите «На экран „Домой“»<br>3. Нажмите «Добавить»
+  <div class="ib3" style="margin-top:10px"><button id="iosOk">Понятно</button></div>
+</div>
+<style>
+.inst{position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-width:520px;margin:0 auto;font-size:14px}
+.inst .ib2{display:flex;gap:10px;align-items:center}.inst img{width:46px;height:46px;border-radius:11px;flex:none}
+.inst .ib2 b{display:block;font-size:15px}.inst .ib2 span{color:var(--muted);font-size:13px}
+.inst .ib3{display:flex;gap:8px;margin-top:10px}.inst .ib3 button{flex:1;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:15px;background:var(--acc);color:#fff}
+.inst #instNo{flex:none;width:44px;background:var(--line);color:var(--ink)}
+@media(min-width:700px){.inst{bottom:20px}}
+</style>
+<script>
+{
+  const KEY = "alabasy_inst_later";
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  let ev = null;
+  const box = document.getElementById("inst"), tip = document.getElementById("iosTip");
+  const later = () => { try{ return Date.now() - (+localStorage.getItem(KEY) || 0) < 3 * 864e5 }catch(e){ return false } };
+  window.installApp = () => {
+    if (ev){ ev.prompt(); ev.userChoice.finally(() => { ev = null; box.hidden = true; }); return; }
+    if (ios){ tip.hidden = false; return; }
+    alert(standalone ? "Приложение уже установлено 👍" : "Откройте меню браузера (⋮) и выберите «Установить приложение» или «Добавить на главный экран».");
+  };
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; if (!later()) box.hidden = false; });
+  addEventListener("appinstalled", () => { box.hidden = true; ev = null; });
+  document.getElementById("instGo").onclick = () => installApp();
+  document.getElementById("instNo").onclick = () => { box.hidden = true; try{ localStorage.setItem(KEY, Date.now()) }catch(e){} };
+  document.getElementById("iosOk").onclick = () => { tip.hidden = true; };
+  if (ios && !standalone && !later()) setTimeout(() => { box.hidden = false; document.getElementById("instGo").onclick = () => { box.hidden = true; tip.hidden = false; }; }, 4000);
+  document.querySelectorAll("[data-install]").forEach(b => { if (standalone) b.hidden = true; b.onclick = e => { e.preventDefault(); installApp(); }; });
 }
 </script>
 </body>

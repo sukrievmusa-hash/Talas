@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Талас Базар — бесплатные объявления",
+  "short_name": "Талас Базар",
+  "description": "Бесплатные объявления нашей округи: скот, продукты, услуги, авто, вещи.",
+  "lang": "ru",
+  "start_url": "./?s=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f4f2",
+  "theme_color": "#1d6b45",
+  "icons": [
+    {"src": "icons/app-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/app-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/app-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
