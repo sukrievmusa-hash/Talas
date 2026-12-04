@@ -110,6 +110,7 @@ body[data-view=home] #vHome,body[data-view=fav] #vFav,body[data-view=profile] #v
 .ad:hover{box-shadow:0 6px 18px rgba(0,0,0,.14);transform:translateY(-2px)}
 .ph{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;font-size:44px;position:relative;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.new.rec{background:#f2a900;color:#3a2a00}.new.top{background:var(--brand)}
 .new{position:absolute;left:8px;top:8px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
 .cnt{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
 .heart{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.35);display:grid;place-items:center;color:#fff}
@@ -292,6 +293,7 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
   <!-- ГЛАВНАЯ -->
   <section class="view" id="vHome">
     <div class="sec"><h2>Категории</h2><nav class="cats" id="cats" aria-label="Категории"></nav><div class="chips" id="subs" hidden></div></div>
+    <div class="sec" id="topSec" hidden><h2>⭐ Рекомендуем</h2><div class="hs" id="topRow"></div></div>
     <div class="sec" id="recSec" hidden><h2>Недавно просмотренные</h2><div class="hs" id="recRow"></div></div>
     <div class="sec" id="favSec" hidden><h2>Добавлено в избранное</h2><div class="hs" id="favRow"></div></div>
     <div class="sec">
@@ -585,7 +587,7 @@ async function api(path, opt = {}){
 }
 const rpc = (fn, args) => api(`/rest/v1/rpc/${fn}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(args || {})});
 const errText = e => String(e && e.message || e).replace(/^[a-z]+:\s*/, "");
-const loadAds = () => api("/rest/v1/alabasy_ads?select=id,created_at,title,category,sub,price,location,description,phone,whatsapp,photos,views,user_id,seller:alabasy_users(id,name,avatar,created_at)&order=created_at.desc&limit=500");
+const loadAds = () => api("/rest/v1/alabasy_ads?select=id,created_at,title,category,sub,price,location,description,phone,whatsapp,photos,views,user_id,rec,promo_until,seller:alabasy_users(id,name,avatar,created_at)&order=created_at.desc&limit=500");
 async function loadMe(){
   if (!token()) return;
   try{ ME = await rpc("alabasy_me", {p_token: token()}); if (!ME) store.set("alabasy_token", null); }catch(e){}
@@ -627,13 +629,15 @@ function photoHtml(a){
 }
 const heartBtn = a => `<button class="heart ${favs().includes(a.id)?"on":""}" data-fav="${a.id}" aria-label="В избранное">${HEART}</button>`;
 const meta = a => `${a.location?esc(a.location)+"<br>":""}${ago(a.created_at)}`;
+const isTop = a => !!(a.promo_until && new Date(a.promo_until) > Date.now());
+const flag = a => a.rec ? '<span class="new rec">⭐ Рекомендуем</span>' : isTop(a) ? '<span class="new top">🔝 Топ</span>' : isNew(a) ? '<span class="new">Новое</span>' : "";
 function card(a){
-  return `<article class="ad" data-id="${a.id}"><div class="ph">${photoHtml(a)}${isNew(a)?'<span class="new">Новое</span>':""}${heartBtn(a)}</div>
+  return `<article class="ad" data-id="${a.id}"><div class="ph">${photoHtml(a)}${flag(a)}${heartBtn(a)}</div>
     <div class="bd"><div class="tt">${esc(a.title)}</div><div class="pr">${money(a.price)}</div><div class="sm">${meta(a)}</div></div></article>`;
 }
 function row(a, extra = ""){
   return `<article class="row" data-id="${a.id}"><div class="ph">${photoHtml(a)}</div>
-    <div class="bd"><div class="tt">${esc(a.title)}</div><div class="pr">${money(a.price)}</div><div class="sm">${extra || meta(a)}</div></div>${heartBtn(a)}</article>`;
+    <div class="bd"><div class="tt">${a.rec?"⭐ ":isTop(a)?"🔝 ":""}${esc(a.title)}</div><div class="pr">${money(a.price)}</div><div class="sm">${extra || meta(a)}</div></div>${heartBtn(a)}</article>`;
 }
 function myCard(a){
   const pend = a.status === "pending", rej = a.status === "rejected";
@@ -662,6 +666,7 @@ function filtered(){
     (pmin == null || (a.price != null && a.price >= pmin)) &&
     (pmax == null || (a.price != null && a.price <= pmax)) &&
     (!q || (a.title+" "+(a.description||"")+" "+(a.location||"")+" "+subName(a)+" "+((CAT[a.category]||{}).n||"")).toLowerCase().includes(q)));
+  if (sort === "new") l.sort((a, b) => isTop(b) - isTop(a));
   if (sort === "asc") l.sort((a,b) => (a.price ?? 1e12) - (b.price ?? 1e12));
   if (sort === "desc") l.sort((a,b) => (b.price ?? -1) - (a.price ?? -1));
   return l;
@@ -708,6 +713,8 @@ function renderHome(){
   renderCats();
   const q = $("#q").value.trim(), browsing = !q && cat === "all" && !filtersOn();
   const rec = getHist().map(h => byId(h.id)).filter(Boolean).slice(0, 12), fv = favs().map(byId).filter(Boolean);
+  const rc = ADS.filter(a => a.rec).slice(0, 8);
+  $("#topSec").hidden = !(browsing && rc.length); $("#topRow").innerHTML = rc.map(card).join("");
   $("#recSec").hidden = !(browsing && rec.length); $("#recRow").innerHTML = rec.map(card).join("");
   $("#favSec").hidden = !(browsing && fv.length); $("#favRow").innerHTML = fv.map(card).join("");
   $("#fdot").hidden = !filtersOn();

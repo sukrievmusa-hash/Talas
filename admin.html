@@ -134,6 +134,12 @@ function card(a){
   const note = a.status === "rejected" && a.mod_comment ? `<div class="note"><b>Причина:</b> ${esc(a.mod_comment)}</div>` : "";
   const rp = a.reports > 0 ? `<div class="note" style="border-color:var(--bad)">🚩 Жалоб: <b>${a.reports}</b>${a.reports >= 3 ? " — скрыто с базара" : ""}</div>` : "";
   let btns = "";
+  let promo = "";
+  if (a.status === "approved"){
+    const up = a.promo_until && new Date(a.promo_until) > Date.now();
+    promo = `<div class="rej" style="padding-top:0"><div class="meta" style="margin:0 0 6px">${a.rec ? "⭐ Рекомендуется" : "Не в рекомендациях"} · ${up ? "🔝 в топе до " + new Date(a.promo_until).toLocaleDateString("ru-RU", {day:"numeric", month:"short"}) : "не продвигается"}</div>
+      <div class="chips"><button data-rec="${a.id}:${a.rec ? 0 : 1}">${a.rec ? "⭐ Снять рекомендацию" : "⭐ Рекомендовать"}</button>${[3, 7, 14].map(d => `<button data-top="${a.id}:${d}">🔝 ${d} дн.</button>`).join("")}${up ? `<button data-top="${a.id}:0">✕ Снять топ</button>` : ""}</div></div>`;
+  }
   if (a.status === "pending") btns = `<button class="btn ok" data-ok="${a.id}">✓ Одобрить</button><button class="btn no" data-rej="${a.id}">✕ Отклонить</button>`;
   else if (a.status === "approved") btns = `${a.reports > 0 ? `<button class="btn ok" data-ok="${a.id}">✓ Оставить, сбросить жалобы</button>` : ""}<button class="btn no" data-rej="${a.id}">Снять с базара</button>`;
   else btns = `<button class="btn ok" data-ok="${a.id}">✓ Всё-таки одобрить</button><button class="btn gr" data-del="${a.id}">🗑 Удалить</button>`;
@@ -147,7 +153,7 @@ function card(a){
     ${a.description ? `<p class="desc">${esc(a.description)}</p>` : `<p class="desc meta">Без описания</p>`}
     <div class="who"><span>👤 ${esc(a.user_name || "—")}</span><a href="tel:+${esc(String(a.phone).replace(/\D/g, ""))}">📞 ${esc(a.phone)}</a>${a.whatsapp ? `<a href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</div>
     ${rp}${note}</div>
-    <div class="act">${btns}</div>${form}</article>`;
+    <div class="act">${btns}</div>${promo}${form}</article>`;
 }
 function plural(n, a, b, c){ const m = n % 100, k = n % 10; return n + " " + (m > 10 && m < 15 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c); }
 function drawStats(){
@@ -218,9 +224,16 @@ $("#list").onclick = e => {
   const sd = e.target.closest("[data-send]"); if (sd){
     const c = $("#cm").value.trim(); if (c.length < 3){ $("#cmErr").textContent = "Напишите причину — это обязательно."; return; }
     decide(+sd.dataset.send, "rejected", c); return; }
+  const rc = e.target.closest("[data-rec]"); if (rc){ const [id, v] = rc.dataset.rec.split(":"); promoSet(+id, v === "1", null); return; }
+  const tp = e.target.closest("[data-top]"); if (tp){ const [id, d] = tp.dataset.top.split(":"); promoSet(+id, null, +d); return; }
   const dl = e.target.closest("[data-del]"); if (dl){ if (!confirm("Удалить объявление навсегда?")) return;
     rpc("alabasy_admin_delete", {p_token: tok(), p_id: +dl.dataset.del}).then(() => { toast("Удалено"); load(); }).catch(ex => toast(ex.message)); }
 };
+async function promoSet(id, rec, days){
+  try{ await rpc("alabasy_admin_promo", {p_token: tok(), p_id: id, p_rec: rec, p_days: days});
+    toast(days > 0 ? "Продвигается " + days + " дн. 🔝" : days === 0 ? "Топ снят" : rec ? "Добавлено в рекомендации ⭐" : "Убрано из рекомендаций"); await load(); }
+  catch(e){ toast(e.message); }
+}
 function startTimer(){ clearInterval(timer); timer = setInterval(() => { if (!document.hidden && !openRej) load(true); }, 60000); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && tok() && !openRej) load(true); });
 
