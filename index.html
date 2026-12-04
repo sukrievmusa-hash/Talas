@@ -223,7 +223,8 @@ body[data-view=home] #vHome,body[data-view=fav] #vFav,body[data-view=profile] #v
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(150px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:90;transition:.25s;max-width:92vw;text-align:center;font-size:15px}
-.toast.show{transform:translateX(-50%) translateY(0)}
+.toast{pointer-events:none;opacity:0;visibility:hidden}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 14px 10px}
 footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
 

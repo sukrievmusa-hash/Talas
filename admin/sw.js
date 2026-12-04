@@ -1,5 +1,5 @@
 // Модерация Талас Базара: своё приложение, свой service worker.
-const V = "talas-admin-v1";
+const V = "talas-admin-v2";
 const CORE = ["./", "./index.html", "./manifest.json", "../icons/admin-192.png", "../icons/admin-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
