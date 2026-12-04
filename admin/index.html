@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Модерация — Талас Базар</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c2412d'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f1f4f2;--card:#fff;--ink:#14201a;--muted:#66736b;--line:#dde4df;--soft:#e3f1e9;--ok:#1d6b45;--bad:#c2412d;--warn-bg:#fff8ec;--warn-line:#f4dcb4;--warn-ink:#5b4a2a;--acc:#f26b21}
+@media(prefers-color-scheme:dark){:root{--bg:#13171a;--card:#1c2126;--ink:#eef3f0;--muted:#98a49d;--line:#2a3137;--soft:#243229;--ok:#2a8a5c;--bad:#ff7b66;--warn-bg:#2b2416;--warn-line:#4a3d22;--warn-ink:#e8d6a8}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4;padding-bottom:40px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.hr{display:flex;align-items:center;gap:8px}
+.hr h1{font-size:18px;margin:0;flex:1}
+.hr h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 11px;font-size:14px;font-weight:600}
+.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs b{background:var(--bad);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.tabs b.z{background:var(--line);color:var(--muted)}
+.login{max-width:380px;margin:18vh auto 0;background:var(--card);border-radius:16px;padding:22px}
+.login h2{margin:0 0 4px}.login p{margin:0 0 16px;color:var(--muted);font-size:14px}
+input[type=password],input[type=text],textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:16px}
+.ok{background:var(--ok);color:#fff}.no{background:var(--bad);color:#fff}.gr{background:var(--line)}
+.wide{width:100%;margin-top:12px}
+.err{color:var(--bad);font-size:14px;min-height:18px;margin-top:8px}
+.card{background:var(--card);border-radius:14px;margin-top:12px;overflow:hidden}
+.gal{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--line)}
+.gal img{height:240px;max-width:88%;flex:none;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.gal.one img{max-width:100%;width:100%}
+.nophoto{padding:16px;color:var(--muted);font-size:14px;background:var(--warn-bg);border-bottom:1px solid var(--warn-line)}
+.bd{padding:12px 14px}
+.t{font-size:18px;font-weight:700;margin:0 0 2px}
+.pr{font-size:17px;font-weight:700;color:var(--ok)}
+.meta{color:var(--muted);font-size:13px;margin-top:4px}
+.desc{white-space:pre-wrap;margin:10px 0 0;font-size:15px}
+.who{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.who a{color:var(--ok);font-weight:700;text-decoration:none}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--soft);color:var(--ok)}
+.pill.r{background:var(--bad);color:#fff}.pill.w{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line)}
+.note{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);font-size:14px}
+.act{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.act .btn{flex:1;min-width:130px}
+.rej{padding:0 14px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 11px;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:56px 16px}
+.empty div{font-size:42px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:14px;z-index:20;max-width:90%}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:30;display:grid;place-items:center}.lb img{max-width:100%;max-height:100%}
+.set{background:var(--card);border-radius:14px;margin-top:12px;padding:14px}
+.set h3{margin:0 0 8px;font-size:16px}
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../icons/admin-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Модерация">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<div class="wrap" id="loginBox" hidden>
+  <form class="login" id="loginForm">
+    <h2>Модерация</h2><p>Талас Базар · вход для администратора</p>
+    <input type="password" id="pass" placeholder="Пароль" autocomplete="current-password" required>
+    <div class="err" id="loginErr"></div>
+    <button class="btn ok wide" type="submit" id="loginBtn">Войти</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header><div class="wrap">
+    <div class="hr"><h1>Модерация<small id="sub">Талас Базар</small></h1>
+      <button class="ib" id="reload" title="Обновить">↻</button>
+      <button class="ib" id="gear" title="Настройки">⚙</button></div>
+    <div class="tabs" id="tabs"></div>
+  </div></header>
+  <main class="wrap" id="list"></main>
+  <div class="wrap" id="settings" hidden>
+    <div class="set"><h3>Сменить пароль</h3>
+      <input type="password" id="np" placeholder="Новый пароль (минимум 10 символов)" autocomplete="new-password">
+      <div class="err" id="npErr"></div>
+      <button class="btn ok wide" id="npBtn">Сохранить пароль</button></div>
+    <div class="set"><button class="btn ok wide" data-install style="margin-top:0">📲 Установить как приложение</button></div>
+    <div class="set"><button class="btn gr wide" id="out" style="margin-top:0">Выйти</button></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+{
+const SB_URL = "https://lftfqoqnywdzasrxfqtn.supabase.co", SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmdGZxb3FueXdkemFzcnhmcXRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzODMzMzYsImV4cCI6MjEwOTk1OTMzNn0.aWir-QnSecgU6Z1s-Nj_Cpdkal44JQ2Q0OgaZ5Eo9EE";
+const CATS = [{"id":"mal","n":"Скот и животные","s":[["krs","Коровы и быки"],["sheep","Овцы и козы"],["horse","Лошади"],["bird","Птица"],["dog","Собаки"],["cat","Кошки"],["feed","Корма и сено"],["animal","Другие животные"]]},{"id":"food","n":"Продукты","s":[["meat","Мясо"],["milk","Молочное"],["honey","Мёд"],["veg","Овощи и фрукты"],["bake","Выпечка и сладости"],["jar","Домашние заготовки"],["food","Другие продукты"]]},{"id":"electronics","n":"Электроника","s":[["phone","Телефоны"],["pc","Компьютеры и ПК"],["laptop","Ноутбуки"],["tablet","Планшеты"],["parts","Комплектующие ПК"],["monitor","Мониторы"],["periph","Клавиатуры и мыши"],["tv","Телевизоры"],["audio","Наушники и колонки"],["console","Игровые приставки"],["photo","Фото и видео"],["acc","Аксессуары и зарядки"],["elec","Другая электроника"]]},{"id":"auto","n":"Транспорт","s":[["car","Легковые авто"],["truck","Грузовые и спецтехника"],["moto","Мотоциклы и мопеды"],["bike","Велосипеды"],["spare","Запчасти"],["tires","Шины и диски"],["autoacc","Автотовары"]]},{"id":"home","n":"Недвижимость","s":[["house","Дома"],["flat","Квартиры"],["land","Участки"],["rent","Аренда"],["comm","Коммерческая"]]},{"id":"services","n":"Услуги","s":[["repair","Ремонт и стройка"],["plumb","Сантехник"],["electric","Электрик"],["weld","Сварка"],["move","Перевозки"],["fix","Ремонт техники"],["beauty","Красота и здоровье"],["teach","Репетиторы и обучение"],["toi","Той и праздники"],["serv","Другие услуги"]]},{"id":"build","n":"Стройка и ремонт","s":[["mat","Стройматериалы"],["tools","Инструменты"],["santeh","Сантехника"],["doors","Двери и окна"],["buildo","Другое для стройки"]]},{"id":"homegarden","n":"Дом и сад","s":[["furn","Мебель"],["appl","Бытовая техника"],["dishes","Посуда"],["textile","Текстиль и ковры"],["garden","Сад и огород"],["homeo","Другое для дома"]]},{"id":"fashion","n":"Одежда и обувь","s":[["women","Женская одежда"],["men","Мужская одежда"],["shoes","Обувь"],["hijab","Платки и хиджабы"],["watch","Часы и украшения"],["bags","Сумки"]]},{"id":"kids","n":"Детский мир","s":[["kclothes","Детская одежда"],["toys","Игрушки"],["stroll","Коляски и автокресла"],["kfurn","Детская мебель"],["school","Для школы"]]},{"id":"hobby","n":"Хобби и спорт","s":[["sport","Спорт и тренажёры"],["books","Книги"],["fish","Охота, рыбалка, туризм"],["collect","Коллекции"],["hobbyo","Другое"]]},{"id":"work","n":"Работа","s":[["vac","Вакансии"],["seek","Ищу работу"],["part","Подработка"]]},{"id":"other","n":"Другое","s":[]}];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "alabasy_admin_token";
+const tok = () => { try{ return localStorage.getItem(KEY) }catch(e){ return null } };
+const setTok = v => { try{ v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY) }catch(e){} };
+async function rpc(fn, args){
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {method:"POST", headers:{apikey:SB_KEY, Authorization:"Bearer "+SB_KEY, "Content-Type":"application/json"}, body:JSON.stringify(args || {})});
+  const t = await r.text(); let j = null; try{ j = t ? JSON.parse(t) : null }catch(e){}
+  if (!r.ok) throw new Error((j && j.message) || ("Ошибка " + r.status));
+  return j;
+}
+const REASONS = ["Запрещённый товар или услуга (против правил)", "Нужно хорошее фото товара", "Укажите цену и опишите подробнее", "Выберите правильную категорию", "Похоже на обман или спам", "Такое объявление уже есть"];
+const TABS = [["pending","На проверке"],["reported","Жалобы"],["approved","Опубликовано"],["rejected","Отклонено"],["stats","📊 Статистика"]];
+let tab = "pending", data = {counts:{}, items:[]}, openRej = null, timer = null, st = null;
+
+function toast(m){ const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); }
+function money(p){ return p === null ? "Договорная" : p === 0 ? "Бесплатно" : Number(p).toLocaleString("ru-RU") + " ₸"; }
+function catName(a){ const c = CATS.find(x => x.id === a.category); if (!c) return a.category; const s = (c.s || []).find(x => x[0] === a.sub); return c.n + (s ? " › " + s[1] : ""); }
+function when(d){ return new Date(d).toLocaleString("ru-RU", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); }
+
+function show(login){ $("#loginBox").hidden = !login; $("#app").hidden = login; if (login) $("#pass").focus(); }
+function drawTabs(){
+  const c = data.counts || {};
+  $("#tabs").innerHTML = TABS.map(([k, n]) => `<button data-tab="${k}" class="${k === tab ? "on" : ""}">${n}${k === "stats" ? "" : `<b class="${c[k] ? "" : "z"}">${c[k] || 0}</b>`}</button>`).join("");
+  document.title = (c.pending ? `(${c.pending}) ` : "") + "Модерация — Талас Базар";
+}
+function card(a){
+  const ph = a.photos || [];
+  const gal = ph.length ? `<div class="gal ${ph.length === 1 ? "one" : ""}">${ph.map(u => `<img src="${esc(u)}" alt="" data-zoom="${esc(u)}">`).join("")}</div>` : `<div class="nophoto">📷 Без фото</div>`;
+  const flag = a.status === "pending" ? `<span class="pill w">⏳ новое</span>` : a.status === "rejected" ? `<span class="pill r">отклонено</span>` : `<span class="pill">опубликовано</span>`;
+  const wa = "https://wa.me/" + String(a.phone).replace(/\D/g, "");
+  const note = a.status === "rejected" && a.mod_comment ? `<div class="note"><b>Причина:</b> ${esc(a.mod_comment)}</div>` : "";
+  const rp = a.reports > 0 ? `<div class="note" style="border-color:var(--bad)">🚩 Жалоб: <b>${a.reports}</b>${a.reports >= 3 ? " — скрыто с базара" : ""}</div>` : "";
+  let btns = "";
+  let promo = "";
+  if (a.status === "approved"){
+    const up = a.promo_until && new Date(a.promo_until) > Date.now();
+    promo = `<div class="rej" style="padding-top:0"><div class="meta" style="margin:0 0 6px">${a.rec ? "⭐ Рекомендуется" : "Не в рекомендациях"} · ${up ? "🔝 в топе до " + new Date(a.promo_until).toLocaleDateString("ru-RU", {day:"numeric", month:"short"}) : "не продвигается"}</div>
+      <div class="chips"><button data-rec="${a.id}:${a.rec ? 0 : 1}">${a.rec ? "⭐ Снять рекомендацию" : "⭐ Рекомендовать"}</button>${[3, 7, 14].map(d => `<button data-top="${a.id}:${d}">🔝 ${d} дн.</button>`).join("")}${up ? `<button data-top="${a.id}:0">✕ Снять топ</button>` : ""}</div></div>`;
+  }
+  if (a.status === "pending") btns = `<button class="btn ok" data-ok="${a.id}">✓ Одобрить</button><button class="btn no" data-rej="${a.id}">✕ Отклонить</button>`;
+  else if (a.status === "approved") btns = `${a.reports > 0 ? `<button class="btn ok" data-ok="${a.id}">✓ Оставить, сбросить жалобы</button>` : ""}<button class="btn no" data-rej="${a.id}">Снять с базара</button>`;
+  else btns = `<button class="btn ok" data-ok="${a.id}">✓ Всё-таки одобрить</button><button class="btn gr" data-del="${a.id}">🗑 Удалить</button>`;
+  const form = openRej === a.id ? `<div class="rej"><div class="chips">${REASONS.map((r, i) => `<button type="button" data-reason="${i}">${esc(r)}</button>`).join("")}</div>
+    <textarea id="cm" maxlength="500" placeholder="Причина — автор увидит её в профиле"></textarea><div class="err" id="cmErr"></div>
+    <div style="display:flex;gap:8px;margin-top:6px"><button class="btn no" style="flex:1" data-send="${a.id}">Отправить отказ</button><button class="btn gr" data-cancel>Отмена</button></div></div>` : "";
+  return `<article class="card" data-card="${a.id}">${gal}<div class="bd">
+    <div>${flag} <span class="meta">№${a.id} · ${when(a.created_at)}</span></div>
+    <h2 class="t" style="margin-top:6px">${esc(a.title)}</h2><div class="pr">${money(a.price)}</div>
+    <div class="meta">${esc(catName(a))}${a.location ? " · " + esc(a.location) : ""}</div>
+    ${a.description ? `<p class="desc">${esc(a.description)}</p>` : `<p class="desc meta">Без описания</p>`}
+    <div class="who"><span>👤 ${esc(a.user_name || "—")}</span><a href="tel:+${esc(String(a.phone).replace(/\D/g, ""))}">📞 ${esc(a.phone)}</a>${a.whatsapp ? `<a href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</div>
+    ${rp}${note}</div>
+    <div class="act">${btns}</div>${promo}${form}</article>`;
+}
+function plural(n, a, b, c){ const m = n % 100, k = n % 10; return n + " " + (m > 10 && m < 15 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c); }
+function drawStats(){
+  const L = $("#list"), v = st.visitors, u = st.users, a = st.ads;
+  const mx = Math.max(1, ...st.daily.map(x => x.n));
+  const bars = st.daily.map(x => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0"><span style="font-size:10px;color:var(--muted)">${x.n || ""}</span><div style="width:100%;max-width:22px;height:${Math.max(3, Math.round(x.n / mx * 80))}px;background:var(--ok);border-radius:4px 4px 0 0;opacity:${x.n ? 1 : .25}"></div><span style="font-size:10px;color:var(--muted)">${new Date(x.day).getDate()}</span></div>`).join("");
+  const box = (n, l, s) => `<div style="background:var(--card);border-radius:12px;padding:12px"><div style="font-size:26px;font-weight:800">${n}</div><div style="font-size:13px;color:var(--muted)">${l}</div>${s ? `<div style="font-size:12px;color:var(--ok);margin-top:2px">${s}</div>` : ""}</div>`;
+  const catN = id => (CATS.find(c => c.id === id) || {n: id}).n;
+  const list = (rows) => rows.length ? rows.map(r => `<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${r[0]}</span><b>${r[1]}</b></div>`).join("") : `<div class="meta">Пока нет данных</div>`;
+  L.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+    ${box(v.today, "зашли сегодня", v.new_today ? "новых: " + v.new_today : "")}${box(v.yesterday, "заходили вчера")}
+    ${box(v.d7, "людей за 7 дней", v.new_7d ? "новых: " + v.new_7d : "")}${box(v.d30, "людей за 30 дней")}
+    ${box(u.total, "зарегистрировано", u.d7 ? "+" + u.d7 + " за неделю" : "")}${box(st.counts.approved, "объявлений на базаре", a.d7 ? "+" + a.d7 + " за неделю" : "")}
+    ${box(a.views, "просмотров объявлений")}${box(a.calls + a.wa, "обратились к продавцам", a.calls + " звонков · " + a.wa + " WhatsApp")}</div>
+    <div class="set"><h3>Заходы за 14 дней</h3><div style="display:flex;align-items:flex-end;gap:3px;height:112px">${bars}</div></div>
+    <div class="set"><h3>Откуда приходят (7 дней)</h3>${list(st.sources.map(s => [esc(s.src), s.n]))}</div>
+    <div class="set"><h3>Популярные объявления</h3>${list(st.top.map(t => [esc(t.title), "👁 " + t.views + " · 📞 " + (t.calls + t.wa)]))}</div>
+    <div class="set"><h3>Что публикуют</h3>${list(st.cats.map(c => [esc(catN(c.category)), c.n]))}</div>
+    <p class="meta" style="text-align:center">Считается один заход в день с одного браузера. Личные данные не собираются.<br>Метка источника: добавьте к ссылке <b>?s=группа</b></p>`;
+}
+function draw(){
+  if (tab === "stats" && st){ data.counts = st.counts; drawTabs(); drawStats(); return; }
+  drawTabs();
+  const L = $("#list");
+  L.innerHTML = data.items.length ? data.items.map(card).join("") : `<div class="empty"><div>${tab === "pending" ? "🎉" : "📭"}</div>${tab === "pending" ? "Очередь пуста — всё проверено." : "Здесь пока ничего нет."}</div>`;
+}
+async function load(quiet){
+  try{
+    if (tab === "stats") st = await rpc("alabasy_admin_stats", {p_token: tok()});
+    else data = await rpc("alabasy_admin_queue", {p_token: tok(), p_tab: tab});
+    $("#sub").textContent = "Талас Базар · обновлено " + new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"});
+    if (openRej && !data.items.some(a => a.id === openRej)) openRej = null;
+    const keep = $("#cm") ? $("#cm").value : null; draw(); if (keep !== null && $("#cm")) $("#cm").value = keep;
+  }catch(e){
+    if (/auth|войдите/i.test(e.message)){ setTok(null); show(true); }
+    else if (!quiet) toast("Нет связи: " + e.message);
+  }
+}
+async function decide(id, decision, comment){
+  try{ await rpc("alabasy_admin_review", {p_token: tok(), p_id: id, p_decision: decision, p_comment: comment || null}); openRej = null;
+    toast(decision === "approved" ? "Одобрено ✓ — уже на базаре" : "Отклонено — автор увидит причину"); await load(); }
+  catch(e){ const x = $("#cmErr"); if (x) x.textContent = e.message; else toast(e.message); }
+}
+
+$("#loginForm").onsubmit = async e => {
+  e.preventDefault(); const b = $("#loginBtn"), er = $("#loginErr"); er.textContent = ""; b.disabled = true;
+  try{ const r = await rpc("alabasy_admin_login", {p_pass: $("#pass").value});
+    if (r.error){ er.textContent = r.error; return; }
+    setTok(r.token); $("#pass").value = ""; show(false); await load(); startTimer(); }
+  catch(ex){ er.textContent = ex.message; } finally{ b.disabled = false; }
+};
+$("#tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (!b) return; tab = b.dataset.tab; openRej = null; $("#settings").hidden = true; $("#list").hidden = false; load(); window.scrollTo(0, 0); };
+$("#reload").onclick = () => load();
+$("#gear").onclick = () => { const s = $("#settings"); s.hidden = !s.hidden; $("#list").hidden = !s.hidden; };
+$("#out").onclick = async () => { try{ await rpc("alabasy_admin_logout", {p_token: tok()}); }catch(e){} setTok(null); clearInterval(timer); show(true); };
+$("#npBtn").onclick = async () => {
+  const v = $("#np").value, er = $("#npErr"); er.textContent = "";
+  if (v.length < 10){ er.textContent = "Минимум 10 символов."; return; }
+  try{ await rpc("alabasy_admin_set_pass", {p_token: tok(), p_new: v}); $("#np").value = ""; toast("Пароль изменён"); $("#gear").click(); }
+  catch(ex){ er.textContent = ex.message.replace(/^[a-z]+:\s*/, ""); }
+};
+$("#list").onclick = e => {
+  const z = e.target.closest("[data-zoom]"); if (z){ const d = document.createElement("div"); d.className = "lb"; d.innerHTML = `<img src="${z.dataset.zoom}" alt="">`; d.onclick = () => d.remove(); document.body.appendChild(d); return; }
+  const ok = e.target.closest("[data-ok]"); if (ok){ decide(+ok.dataset.ok, "approved"); return; }
+  const rj = e.target.closest("[data-rej]"); if (rj){ openRej = +rj.dataset.rej; draw(); const t = $("#cm"); if (t) t.focus(); return; }
+  if (e.target.closest("[data-cancel]")){ openRej = null; draw(); return; }
+  const r = e.target.closest("[data-reason]"); if (r){ const t = $("#cm"); t.value = REASONS[+r.dataset.reason]; $("#cmErr").textContent = ""; t.focus(); return; }
+  const sd = e.target.closest("[data-send]"); if (sd){
+    const c = $("#cm").value.trim(); if (c.length < 3){ $("#cmErr").textContent = "Напишите причину — это обязательно."; return; }
+    decide(+sd.dataset.send, "rejected", c); return; }
+  const rc = e.target.closest("[data-rec]"); if (rc){ const [id, v] = rc.dataset.rec.split(":"); promoSet(+id, v === "1", null); return; }
+  const tp = e.target.closest("[data-top]"); if (tp){ const [id, d] = tp.dataset.top.split(":"); promoSet(+id, null, +d); return; }
+  const dl = e.target.closest("[data-del]"); if (dl){ if (!confirm("Удалить объявление навсегда?")) return;
+    rpc("alabasy_admin_delete", {p_token: tok(), p_id: +dl.dataset.del}).then(() => { toast("Удалено"); load(); }).catch(ex => toast(ex.message)); }
+};
+async function promoSet(id, rec, days){
+  try{ await rpc("alabasy_admin_promo", {p_token: tok(), p_id: id, p_rec: rec, p_days: days});
+    toast(days > 0 ? "Продвигается " + days + " дн. 🔝" : days === 0 ? "Топ снят" : rec ? "Добавлено в рекомендации ⭐" : "Убрано из рекомендаций"); await load(); }
+  catch(e){ toast(e.message); }
+}
+function startTimer(){ clearInterval(timer); timer = setInterval(() => { if (!document.hidden && !openRej) load(true); }, 60000); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && tok() && !openRej) load(true); });
+
+if (tok()){ show(false); load().then(startTimer); } else show(true);
+}
+</script>
+
+<div id="inst" class="inst" hidden>
+  <div class="ib2"><img src="../icons/admin-192.png" alt=""><div><b>Модерация</b><span>Установите на телефон — откроется одним нажатием, как приложение</span></div></div>
+  <div class="ib3"><button id="instGo">Установить</button><button id="instNo" aria-label="Закрыть">×</button></div>
+</div>
+<div id="iosTip" class="inst" hidden style="display:block">
+  <b>Как установить на iPhone</b><br>1. Нажмите «Поделиться» <span style="font-size:18px">⎋</span> внизу Safari<br>2. Выберите «На экран „Домой“»<br>3. Нажмите «Добавить»
+  <div class="ib3" style="margin-top:10px"><button id="iosOk">Понятно</button></div>
+</div>
+<style>
+.inst{position:fixed;left:10px;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-width:520px;margin:0 auto;font-size:14px}
+.inst .ib2{display:flex;gap:10px;align-items:center}.inst img{width:46px;height:46px;border-radius:11px;flex:none}
+.inst .ib2 b{display:block;font-size:15px}.inst .ib2 span{color:var(--muted);font-size:13px}
+.inst .ib3{display:flex;gap:8px;margin-top:10px}.inst .ib3 button{flex:1;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:15px;background:#c2412d;color:#fff}
+.inst #instNo{flex:none;width:44px;background:var(--line);color:var(--ink)}
+@media(min-width:700px){.inst{bottom:20px}}
+</style>
+<script>
+{
+  const KEY = "alabasy_admin_inst_later";
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  let ev = null;
+  const box = document.getElementById("inst"), tip = document.getElementById("iosTip");
+  const later = () => { try{ return Date.now() - (+localStorage.getItem(KEY) || 0) < 3 * 864e5 }catch(e){ return false } };
+  window.installApp = () => {
+    if (ev){ ev.prompt(); ev.userChoice.finally(() => { ev = null; box.hidden = true; }); return; }
+    if (ios){ tip.hidden = false; return; }
+    alert(standalone ? "Приложение уже установлено 👍" : "Откройте меню браузера (⋮) и выберите «Установить приложение» или «Добавить на главный экран».");
+  };
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; if (!later()) box.hidden = false; });
+  addEventListener("appinstalled", () => { box.hidden = true; ev = null; });
+  document.getElementById("instGo").onclick = () => installApp();
+  document.getElementById("instNo").onclick = () => { box.hidden = true; try{ localStorage.setItem(KEY, Date.now()) }catch(e){} };
+  document.getElementById("iosOk").onclick = () => { tip.hidden = true; };
+  if (ios && !standalone && !later()) setTimeout(() => { box.hidden = false; document.getElementById("instGo").onclick = () => { box.hidden = true; tip.hidden = false; }; }, 4000);
+  document.querySelectorAll("[data-install]").forEach(b => { if (standalone) b.hidden = true; b.onclick = e => { e.preventDefault(); installApp(); }; });
+}
+</script>
+</body>
+</html>

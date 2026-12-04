@@ -1,0 +1,31 @@
+{
+  "id": "/Talas/admin/",
+  "name": "Талас Базар — Модерация",
+  "short_name": "Модерация",
+  "description": "Проверка объявлений Талас Базара",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f4f2",
+  "theme_color": "#c2412d",
+  "icons": [
+    {
+      "src": "../icons/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/admin-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
