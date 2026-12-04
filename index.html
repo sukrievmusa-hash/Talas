@@ -240,6 +240,15 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
 .mycard{background:var(--card);border-radius:var(--r);overflow:hidden}
 .mycard .row{border-radius:0}
 .ownline{background:var(--soft);border-radius:10px;padding:12px;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -14px 0;padding:0 14px 2px}
+.chips::-webkit-scrollbar{display:none}
+@media(min-width:700px){.chips{margin:12px 0 0;padding:0 0 2px;flex-wrap:wrap}}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap;color:var(--ink)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.chip small{opacity:.7;margin-left:4px}
+.chip.back{background:none;border-color:transparent;color:var(--brand-t);font-weight:700;padding-left:2px}
+.clist .mi .e{font-size:24px;width:34px;text-align:center}
+.clist .mi>span:first-child{display:flex;align-items:center;gap:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -266,7 +275,7 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
 <main class="wrap">
   <!-- ГЛАВНАЯ -->
   <section class="view" id="vHome">
-    <div class="sec"><h2>Категории</h2><nav class="cats" id="cats" aria-label="Категории"></nav></div>
+    <div class="sec"><h2>Категории</h2><nav class="cats" id="cats" aria-label="Категории"></nav><div class="chips" id="subs" hidden></div></div>
     <div class="sec" id="recSec" hidden><h2>Недавно просмотренные</h2><div class="hs" id="recRow"></div></div>
     <div class="sec" id="favSec" hidden><h2>Добавлено в избранное</h2><div class="hs" id="favRow"></div></div>
     <div class="sec">
@@ -347,6 +356,7 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
 <div class="sheet" id="flt"><div class="panel narrow">
   <div class="phead"><h2>Фильтры</h2><button class="x" data-close aria-label="Закрыть">×</button></div>
   <div class="pbody f">
+    <div class="two"><label>Категория<select id="fCat"></select></label><label>Подкатегория<select id="fSub"></select></label></div>
     <label>Село / город<select id="locSel"><option value="">Вся округа</option></select></label>
     <label>Сортировка<select id="sort"><option value="new">Сначала новые</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
     <div class="two">
@@ -356,6 +366,12 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
     <label class="check"><input type="checkbox" id="onlyPh"> Только с фото</label>
     <div class="two"><button class="btn btn-soft" id="fltReset" type="button">Сбросить</button><button class="btn btn-acc" id="fltDone" type="button">Показать</button></div>
   </div>
+</div></div>
+
+<!-- все категории -->
+<div class="sheet" id="catSheet"><div class="panel narrow">
+  <div class="phead"><button class="x" id="csBack" aria-label="Назад" hidden>‹</button><h2 id="csH" style="flex:1;margin-left:8px">Все категории</h2><button class="x" data-close aria-label="Закрыть">×</button></div>
+  <div class="pbody"><div class="menu clist" id="csList"></div></div>
 </div></div>
 
 <!-- правила -->
@@ -432,6 +448,9 @@ footer a{color:var(--brand-t);font-weight:600;text-decoration:none}
       <label>Категория
         <select name="category" id="catSel" required></select>
       </label>
+      <label id="subL" hidden>Подкатегория
+        <select name="sub" id="subSel"></select>
+      </label>
       <label>Цена, ₸
         <input type="number" name="price" inputmode="numeric" min="0" placeholder="Например: 450000">
         <div class="priceopts" id="priceOpts">
@@ -471,15 +490,27 @@ const H = {apikey: SB_KEY, Authorization: "Bearer " + SB_KEY};
 const PAGE = 20;
 
 const CATS = [
-  {id:"mal", n:"Скот", e:"🐄"}, {id:"food", n:"Продукты", e:"🍯"}, {id:"services", n:"Услуги", e:"🛠️"},
-  {id:"auto", n:"Авто", e:"🚗"}, {id:"home", n:"Жильё", e:"🏠"}, {id:"things", n:"Вещи", e:"📦"},
-  {id:"work", n:"Работа", e:"💼"}, {id:"other", n:"Другое", e:"✨"},
+  {id:"mal", n:"Скот и животные", e:"🐄", s:[["krs","Коровы и быки"],["sheep","Овцы и козы"],["horse","Лошади"],["bird","Птица"],["dog","Собаки"],["cat","Кошки"],["feed","Корма и сено"],["animal","Другие животные"]]},
+  {id:"food", n:"Продукты", e:"🍯", s:[["meat","Мясо"],["milk","Молочное"],["honey","Мёд"],["veg","Овощи и фрукты"],["bake","Выпечка и сладости"],["jar","Домашние заготовки"],["food","Другие продукты"]]},
+  {id:"electronics", n:"Электроника", e:"📱", s:[["phone","Телефоны"],["pc","Компьютеры и ПК"],["laptop","Ноутбуки"],["tablet","Планшеты"],["parts","Комплектующие ПК"],["monitor","Мониторы"],["periph","Клавиатуры и мыши"],["tv","Телевизоры"],["audio","Наушники и колонки"],["console","Игровые приставки"],["photo","Фото и видео"],["acc","Аксессуары и зарядки"],["elec","Другая электроника"]]},
+  {id:"auto", n:"Транспорт", e:"🚗", s:[["car","Легковые авто"],["truck","Грузовые и спецтехника"],["moto","Мотоциклы и мопеды"],["bike","Велосипеды"],["spare","Запчасти"],["tires","Шины и диски"],["autoacc","Автотовары"]]},
+  {id:"home", n:"Недвижимость", e:"🏠", s:[["house","Дома"],["flat","Квартиры"],["land","Участки"],["rent","Аренда"],["comm","Коммерческая"]]},
+  {id:"services", n:"Услуги", e:"🛠️", s:[["repair","Ремонт и стройка"],["plumb","Сантехник"],["electric","Электрик"],["weld","Сварка"],["move","Перевозки"],["fix","Ремонт техники"],["beauty","Красота и здоровье"],["teach","Репетиторы и обучение"],["toi","Той и праздники"],["serv","Другие услуги"]]},
+  {id:"build", n:"Стройка и ремонт", e:"🧱", s:[["mat","Стройматериалы"],["tools","Инструменты"],["santeh","Сантехника"],["doors","Двери и окна"],["buildo","Другое для стройки"]]},
+  {id:"homegarden", n:"Дом и сад", e:"🛋️", s:[["furn","Мебель"],["appl","Бытовая техника"],["dishes","Посуда"],["textile","Текстиль и ковры"],["garden","Сад и огород"],["homeo","Другое для дома"]]},
+  {id:"fashion", n:"Одежда и обувь", e:"👗", s:[["women","Женская одежда"],["men","Мужская одежда"],["shoes","Обувь"],["hijab","Платки и хиджабы"],["watch","Часы и украшения"],["bags","Сумки"]]},
+  {id:"kids", n:"Детский мир", e:"🧸", s:[["kclothes","Детская одежда"],["toys","Игрушки"],["stroll","Коляски и автокресла"],["kfurn","Детская мебель"],["school","Для школы"]]},
+  {id:"hobby", n:"Хобби и спорт", e:"⚽", s:[["sport","Спорт и тренажёры"],["books","Книги"],["fish","Охота, рыбалка, туризм"],["collect","Коллекции"],["hobbyo","Другое"]]},
+  {id:"work", n:"Работа", e:"💼", s:[["vac","Вакансии"],["seek","Ищу работу"],["part","Подработка"]]},
+  {id:"other", n:"Другое", e:"✨", s:[]},
 ];
+const SUB = {}; CATS.forEach(c => c.s.forEach(([id, n]) => SUB[c.id + ":" + id] = n));
+const subName = a => a.sub ? SUB[a.category + ":" + a.sub] || "" : "";
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
 const $ = s => document.querySelector(s);
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9.1C1 8.5 3 5 6.4 5c2 0 3.6 1.1 4.6 2.7h2C14 6.1 15.6 5 17.6 5 21 5 23 8.5 21.3 11.9 19 16.4 12 21 12 21z"/></svg>';
 
-let ADS = [], MY = null, cat = "all", view = "home", listKind = "mine", sellerId = null, shown = PAGE, photos = [], priceMode = "sum";
+let ADS = [], MY = null, cat = "all", sub = "all", csCat = null, view = "home", listKind = "mine", sellerId = null, shown = PAGE, photos = [], priceMode = "sum";
 let ME = null, authMode = "login", afterAuth = null, newAva = undefined;
 
 /* ---------- utils ---------- */
@@ -535,7 +566,7 @@ async function api(path, opt = {}){
 }
 const rpc = (fn, args) => api(`/rest/v1/rpc/${fn}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(args || {})});
 const errText = e => String(e && e.message || e).replace(/^[a-z]+:\s*/, "");
-const loadAds = () => api("/rest/v1/alabasy_ads?select=id,created_at,title,category,price,location,description,phone,whatsapp,photos,views,user_id,seller:alabasy_users(id,name,avatar,created_at)&order=created_at.desc&limit=500");
+const loadAds = () => api("/rest/v1/alabasy_ads?select=id,created_at,title,category,sub,price,location,description,phone,whatsapp,photos,views,user_id,seller:alabasy_users(id,name,avatar,created_at)&order=created_at.desc&limit=500");
 async function loadMe(){
   if (!token()) return;
   try{ ME = await rpc("alabasy_me", {p_token: token()}); if (!ME) store.set("alabasy_token", null); }catch(e){}
@@ -596,18 +627,18 @@ function myCard(a){
 const empty = (e, t, btn) => `<div class="empty"><div class="e">${e}</div>${t}${btn?`<br><br><button class="btn btn-acc" data-act="post">+ Подать объявление</button>`:""}</div>`;
 
 /* ---------- filters ---------- */
-const filtersOn = () => !!($("#locSel").value || $("#pmin").value || $("#pmax").value || $("#onlyPh").checked || $("#sort").value !== "new");
+const filtersOn = () => !!(sub !== "all" || $("#locSel").value || $("#pmin").value || $("#pmax").value || $("#onlyPh").checked || $("#sort").value !== "new");
 function filtered(){
   const q = $("#q").value.trim().toLowerCase(), loc = $("#locSel").value;
   const pmin = $("#pmin").value === "" ? null : +$("#pmin").value, pmax = $("#pmax").value === "" ? null : +$("#pmax").value;
   const ph = $("#onlyPh").checked, sort = $("#sort").value;
   const l = ADS.filter(a =>
-    (cat === "all" || a.category === cat) &&
+    (cat === "all" || a.category === cat) && (sub === "all" || a.sub === sub) &&
     (!loc || (a.location||"").trim().toLowerCase() === loc) &&
     (!ph || (a.photos && a.photos.length)) &&
     (pmin == null || (a.price != null && a.price >= pmin)) &&
     (pmax == null || (a.price != null && a.price <= pmax)) &&
-    (!q || (a.title+" "+(a.description||"")+" "+(a.location||"")).toLowerCase().includes(q)));
+    (!q || (a.title+" "+(a.description||"")+" "+(a.location||"")+" "+subName(a)+" "+((CAT[a.category]||{}).n||"")).toLowerCase().includes(q)));
   if (sort === "asc") l.sort((a,b) => (a.price ?? 1e12) - (b.price ?? 1e12));
   if (sort === "desc") l.sort((a,b) => (b.price ?? -1) - (a.price ?? -1));
   return l;
@@ -621,8 +652,34 @@ function fillLocs(){
 
 /* ---------- render ---------- */
 function renderCats(){
-  const all = [{id:"all", n:"Все категории", e:"🧺"}, ...CATS];
+  const all = [{id:"all", n:"Все категории", e:"🗂️"}, ...CATS];
   $("#cats").innerHTML = all.map(c => `<button class="cat ${cat===c.id?"on":""}" data-c="${c.id}"><span class="c">${c.e}</span>${c.n}</button>`).join("");
+  const c = CAT[cat], S = $("#subs");
+  if (!c || !c.s.length){ S.hidden = true; S.innerHTML = ""; }
+  else {
+    const cnt = {}; ADS.forEach(a => { if (a.category === cat) cnt[a.sub] = (cnt[a.sub]||0) + 1; });
+    S.hidden = false;
+    S.innerHTML = `<button class="chip back" data-c="all">‹ Все категории</button><button class="chip ${sub==="all"?"on":""}" data-s="all">Всё в «${c.n}»</button>`
+      + c.s.map(([id, n]) => `<button class="chip ${sub===id?"on":""}" data-s="${id}">${n}${cnt[id]?`<small>${cnt[id]}</small>`:""}</button>`).join("");
+  }
+  $("#fCat").innerHTML = `<option value="all">Любая</option>` + CATS.map(x => `<option value="${x.id}">${x.n}</option>`).join("");
+  $("#fCat").value = cat;
+  const fs = CAT[cat] ? CAT[cat].s : [];
+  $("#fSub").innerHTML = `<option value="all">Любая</option>` + fs.map(([id, n]) => `<option value="${id}">${n}</option>`).join("");
+  $("#fSub").value = sub; $("#fSub").disabled = !fs.length;
+}
+function setCat(c, s = "all"){ cat = c; sub = s; shown = PAGE; if (view !== "home") setView("home"); else renderHome(); }
+function openCatSheet(c = null){
+  csCat = c; const L = $("#csList");
+  $("#csBack").hidden = !c; $("#csH").textContent = c ? CAT[c].n : "Все категории";
+  const cnt = {}; ADS.forEach(a => { const k = c ? a.sub : a.category; if (!c || a.category === c) cnt[k] = (cnt[k]||0) + 1; });
+  const pill = n => `<span class="r">${n?`<b class="pill">${n}</b>`:""}›</span>`;
+  L.innerHTML = c
+    ? `<button class="mi" data-cs-pick="${c}" data-sub="all"><span><b>Всё в «${CAT[c].n}»</b></span>${pill(ADS.filter(a=>a.category===c).length)}</button>`
+      + CAT[c].s.map(([id, n]) => `<button class="mi" data-cs-pick="${c}" data-sub="${id}"><span>${n}</span>${pill(cnt[id])}</button>`).join("")
+    : `<button class="mi" data-cs-pick="all" data-sub="all"><span><span class="e">🗂️</span><b>Все объявления</b></span>${pill(ADS.length)}</button>`
+      + CATS.map(x => `<button class="mi" ${x.s.length?`data-cs-open="${x.id}"`:`data-cs-pick="${x.id}" data-sub="all"`}><span><span class="e">${x.e}</span>${x.n}</span>${pill(cnt[x.id])}</button>`).join("");
+  openSheet("#catSheet"); $("#catSheet .panel").scrollTop = 0;
 }
 function renderHome(){
   renderCats();
@@ -632,7 +689,7 @@ function renderHome(){
   $("#favSec").hidden = !(browsing && fv.length); $("#favRow").innerHTML = fv.map(card).join("");
   $("#fdot").hidden = !filtersOn();
   const list = filtered();
-  $("#title").textContent = cat !== "all" ? CAT[cat].n : (q || filtersOn()) ? "Результаты" : "Свежие объявления";
+  $("#title").textContent = cat !== "all" ? (sub !== "all" ? SUB[cat+":"+sub] : CAT[cat].n) : (q || filtersOn()) ? "Результаты" : "Свежие объявления";
   $("#count").textContent = "Найдено: " + list.length;
   $("#grid").innerHTML = list.length ? list.slice(0, shown).map(card).join("") : empty("🌾", "Ничего не нашли. Попробуйте изменить поиск.", true);
   $("#more").hidden = list.length <= shown;
@@ -732,7 +789,7 @@ function openAd(id){
   const n = (a.photos || []).length, s = a.seller, sCount = s ? ADS.filter(x => x.user_id === a.user_id).length : 0;
   const gal = n ? a.photos.map(p => `<img src="${esc(p)}" alt="">`).join("") : `<div class="noph">${c.e}</div>`;
   const waText = encodeURIComponent(`Ассаляму алейкум! Пишу по объявлению «${a.title}» на базаре Талас Алабасы. Ещё актуально?`);
-  $("#dHead").textContent = c.e + " " + c.n;
+  $("#dHead").textContent = c.e + " " + c.n + (subName(a) ? " › " + subName(a) : "");
   $("#dBody").innerHTML = `<div class="dgrid">
     <div class="dleft">
       <div class="gw"><div class="gal" id="gal">${gal}</div>
@@ -925,6 +982,7 @@ async function submit(e){
   }
   if (title.length < 3) return err.textContent = "Напишите, что продаёте (минимум 3 буквы).";
   if (!f.category.value) return err.textContent = "Выберите категорию.";
+  if (CAT[f.category.value].s.length && !f.sub.value) return err.textContent = "Выберите подкатегорию.";
   if (!f.agree.checked) return err.textContent = "Отметьте, что объявление по правилам.";
 
   const btn = $("#submit"); btn.disabled = true;
@@ -932,11 +990,11 @@ async function submit(e){
     const urls = [];
     for (let i = 0; i < photos.length; i++){ btn.textContent = `Загружаю фото ${i+1} из ${photos.length}…`; urls.push(await uploadBlob(photos[i].blob)); }
     btn.textContent = "Публикую…";
-    const id = await rpc("alabasy_post_ad", {p_token: token(), p_title: title, p_category: f.category.value, p_price: price,
+    const id = await rpc("alabasy_post_ad", {p_token: token(), p_title: title, p_category: f.category.value, p_sub: f.sub.value || null, p_price: price,
       p_location: f.location.value.trim() || null, p_description: f.description.value.trim() || null, p_whatsapp: f.whatsapp.checked, p_photos: urls});
-    f.reset(); photos = []; setPriceMode("sum");
+    f.reset(); fillSubSel(); photos = []; setPriceMode("sum");
     toast("Готово! Объявление опубликовано 🎉");
-    ADS = await loadAds(); fillLocs(); cat = "all"; MY = null; loadMy(); render(); closeSheets(); openAd(id);
+    ADS = await loadAds(); fillLocs(); cat = "all"; sub = "all"; MY = null; loadMy(); render(); closeSheets(); openAd(id);
   }catch(ex){
     if (/войдите/.test(ex.message)){ needAuthAgain(); return; }
     err.textContent = /limit/.test(ex.message) ? "Можно не больше 5 объявлений в сутки." : "Не получилось: " + errText(ex);
@@ -950,15 +1008,29 @@ function setPriceMode(m){
 
 /* ---------- events ---------- */
 $("#catSel").innerHTML = `<option value="">— выберите —</option>` + CATS.map(c => `<option value="${c.id}">${c.e} ${c.n}</option>`).join("");
+function fillSubSel(){
+  const c = CAT[$("#catSel").value], has = c && c.s.length;
+  $("#subL").hidden = !has;
+  $("#subSel").innerHTML = has ? `<option value="">— выберите —</option>` + c.s.map(([id, n]) => `<option value="${id}">${n}</option>`).join("") : "";
+}
+$("#catSel").onchange = fillSubSel;
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => setView(b.dataset.tab));
 $("#postTop").onclick = $("#postTab").onclick = $("#pPost").onclick = openPost;
-$("#logo").onclick = e => { e.preventDefault(); $("#q").value = ""; cat = "all"; setView("home"); };
-$("#cats").onclick = e => { const b = e.target.closest(".cat"); if (!b) return; cat = b.dataset.c; shown = PAGE; renderHome(); };
+$("#logo").onclick = e => { e.preventDefault(); $("#q").value = ""; cat = "all"; sub = "all"; setView("home"); };
+$("#cats").onclick = e => { const b = e.target.closest(".cat"); if (!b) return; if (b.dataset.c === "all") openCatSheet(); else setCat(b.dataset.c); };
+$("#subs").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; if (b.dataset.c) setCat("all"); else setCat(cat, b.dataset.s); };
+$("#csList").onclick = e => {
+  const o = e.target.closest("[data-cs-open]"); if (o){ openCatSheet(o.dataset.csOpen); return; }
+  const p = e.target.closest("[data-cs-pick]"); if (p){ closeSheets(); setCat(p.dataset.csPick, p.dataset.sub); window.scrollTo(0, 0); }
+};
+$("#csBack").onclick = () => openCatSheet();
+$("#fCat").onchange = () => setCat($("#fCat").value);
+$("#fSub").onchange = () => setCat(cat, $("#fSub").value);
 $("#srch").onsubmit = e => { e.preventDefault(); if (view !== "home") setView("home"); else { shown = PAGE; renderHome(); } $("#q").blur(); };
 $("#q").oninput = () => { if (view !== "home") setView("home", true); else { shown = PAGE; renderHome(); } };
 $("#fltBtn").onclick = () => openSheet("#flt");
 ["#locSel","#sort","#pmin","#pmax","#onlyPh"].forEach(s => $(s).addEventListener("input", () => { if (view === "home"){ shown = PAGE; renderHome(); } }));
-$("#fltReset").onclick = () => { $("#locSel").value = ""; $("#sort").value = "new"; $("#pmin").value = ""; $("#pmax").value = ""; $("#onlyPh").checked = false; renderHome(); };
+$("#fltReset").onclick = () => { cat = "all"; sub = "all"; $("#locSel").value = ""; $("#sort").value = "new"; $("#pmin").value = ""; $("#pmax").value = ""; $("#onlyPh").checked = false; renderHome(); };
 $("#fltDone").onclick = () => { closeSheets(); setView("home", true); };
 $("#more").onclick = () => { shown += PAGE; renderHome(); };
 $("#back").onclick = () => setView(listKind === "seller" ? "home" : "profile");
