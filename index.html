@@ -3,173 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Талас Алабасы — Базар</title>
-<meta name="description" content="Бесплатные объявления Талас Алабасы: скот, продукты, услуги, авто, жильё. Подать объявление — бесплатно.">
-<meta property="og:title" content="Талас Алабасы — Базар">
-<meta property="og:description" content="Бесплатные объявления: продай, купи, предложи услугу.">
-<meta name="theme-color" content="#0e7c86">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7c86'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Arial' font-weight='700' fill='%23f6c445'%3EТ%3C/text%3E%3C/svg%3E">
+<title>Талас Базар — бесплатные объявления</title>
+<meta name="description" content="Талас Базар: бесплатные объявления нашей округи — скот, продукты, услуги, авто, жильё, вещи, работа.">
+<meta property="og:title" content="Талас Базар — бесплатные объявления">
+<meta property="og:description" content="Продай, купи, предложи услугу — бесплатно.">
+<meta name="theme-color" content="#1d6b45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d6b45'/%3E%3Cpath d='M8 48 24 22l9 14 6-9 17 21z' fill='%23fff'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%23f26b21'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#f5f1e8; --card:#fff; --ink:#1d2321; --muted:#6b726e; --line:#e6e0d3;
-  --brand:#0e7c86; --brand-2:#0a5f67; --gold:#e8a917; --danger:#c2412d; --wa:#1fa855;
-  --r:16px; --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.05);
+  --bg:#eef1ef; --card:#fff; --ink:#14201a; --muted:#66736b; --line:#dde4df;
+  --brand:#1d6b45; --brand-d:#14502f; --brand-l:#e3f1e9; --acc:#f26b21; --acc-d:#d85a14;
+  --wa:#22a455; --danger:#c2412d; --r:12px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.bar{display:flex;align-items:center;gap:10px;height:60px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:1;min-width:0}
-.logo .mark{width:36px;height:36px;border-radius:10px;background:var(--gold);color:var(--brand-2);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
-.logo b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.logo small{display:block;font-size:12px;opacity:.85}
-.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn-gold{background:var(--gold);color:#2a1d00}
-.btn-ghost{background:rgba(255,255,255,.14);color:#fff}
-.btn-main{background:var(--brand);color:#fff}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:6px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
+.logo svg{flex:none}
+.logo b{font-size:18px;letter-spacing:-.3px;white-space:nowrap}
+.logo b i{font-style:normal;color:var(--brand)}
+.hbtn{position:relative;border:0;background:transparent;border-radius:10px;padding:9px 8px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.hbtn:hover,.hbtn.on{background:var(--brand-l);color:var(--brand-d)}
+.hbtn .n[hidden]{display:none}
+.hbtn .n{background:var(--acc);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.btn{white-space:nowrap;border:0;border-radius:10px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:16px}
+.btn-acc{background:var(--acc);color:#fff}.btn-acc:hover{background:var(--acc-d)}
+.btn-main{background:var(--brand);color:#fff}.btn-main:hover{background:var(--brand-d)}
 .btn-wa{background:var(--wa);color:#fff}
-.btn-soft{background:#efeae0;color:var(--ink)}
-.btn-danger{background:#fbe9e5;color:var(--danger)}
+.btn-soft{background:#e8ede9;color:var(--ink)}
 .btn:disabled{opacity:.55}
+.bar .btn{padding:10px 12px}
+@media(min-width:700px){.bar .btn{padding:11px 16px}.logo b{font-size:20px}.hbtn{padding:9px 11px}}
+.long{display:none}
+@media(min-width:700px){.long{display:inline}.short{display:none}}
 
-/* search + chips */
-.tools{padding:14px 0 4px}
-.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 12px;height:48px}
-.search input{border:0;outline:0;flex:1;background:transparent;min-width:0}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.meta-row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;padding:4px 0 10px}
-.meta-row button{background:none;border:0;color:var(--brand);font-weight:600;padding:4px 0}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;padding:22px 0 26px}
+.hero h1{margin:0 0 4px;font-size:26px;letter-spacing:-.4px}
+.hero p{margin:0 0 16px;opacity:.88;font-size:15px}
+.sbox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbox .in{grid-column:1/-1}
+@media(min-width:760px){.sbox{grid-template-columns:1fr 240px auto}.sbox .in{grid-column:auto}}
+.in,.sel{background:#fff;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 12px;height:50px;color:var(--ink)}
+.in input,.sel select{border:0;outline:0;background:transparent;flex:1;min-width:0;height:100%;font-size:16px}
+.sbox .btn{height:50px}
+
+/* categories */
+.cats{display:flex;gap:6px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:none;justify-content:flex-start}
+.cats::-webkit-scrollbar{display:none}
+@media(min-width:900px){.cats{justify-content:space-between}}
+.cat{flex:none;width:84px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;color:var(--ink);padding:4px 0}
+.cat .c{width:62px;height:62px;border-radius:50%;background:#fff;border:2px solid transparent;display:grid;place-items:center;font-size:28px;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:.15s}
+.cat:hover .c{transform:translateY(-2px)}
+.cat.on .c{background:var(--brand);border-color:var(--brand)}
+.cat.on{font-weight:700;color:var(--brand-d)}
+.cat small{color:var(--muted);font-size:11px;margin-top:-5px}
+
+/* filters */
+.filters{background:#fff;border-radius:var(--r);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.filters select{flex:1 1 100%}.filters input[type=number]{flex:1 1 40%}
+@media(min-width:700px){.filters select{flex:none}.filters input[type=number]{flex:none}}
+.filters select,.filters input[type=number]{border:1px solid var(--line);border-radius:9px;background:#fff;height:40px;padding:0 10px;font-size:15px;outline:0;min-width:0}
+.filters input[type=number]{width:110px}
+.filters select:focus,.filters input:focus{border-color:var(--brand)}
+.filters label.chk{display:flex;align-items:center;gap:7px;font-size:15px;height:40px;padding:0 4px}
+.filters label.chk input{width:18px;height:18px;accent-color:var(--brand)}
+.filters .rs{background:none;border:0;color:var(--brand);font-weight:600;font-size:15px;height:40px;padding:0 6px}
+.filters .sp{flex:1}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 10px}
+.head h2{margin:0;font-size:20px}
+.head span{color:var(--muted);font-size:14px}
 
 /* grid */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-bottom:30px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
-@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
-.ad{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:0;padding:0;text-align:left;display:flex;flex-direction:column}
-.ad .ph{aspect-ratio:1/1;background:#ece6d9;display:grid;place-items:center;font-size:44px;overflow:hidden;position:relative}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1180px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ad{background:var(--card);border-radius:var(--r);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:.15s}
+.ad:hover{box-shadow:0 6px 18px rgba(0,0,0,.1);transform:translateY(-2px)}
+.ad .ph{aspect-ratio:4/3;background:var(--brand-l);display:grid;place-items:center;font-size:44px;position:relative;overflow:hidden}
 .ad .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ad .cnt{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
-.ad .bd{padding:9px 10px 11px;display:flex;flex-direction:column;gap:3px;flex:1}
-.ad .pr{font-weight:800;font-size:16px}
-.ad .tt{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ad .sm{font-size:12px;color:var(--muted);margin-top:auto;padding-top:4px}
-.skel{background:linear-gradient(90deg,#ebe5d8,#f3eee4,#ebe5d8);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--r);aspect-ratio:3/4}
+.ad .new{position:absolute;left:8px;top:8px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
+.ad .cnt{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.heart{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.heart svg{width:19px;height:19px;fill:none;stroke:#44504a;stroke-width:2}
+.heart.on svg{fill:var(--acc);stroke:var(--acc)}
+.ad .bd{padding:10px 11px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.ad .tt{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.ad .pr{font-weight:800;font-size:18px;margin-top:4px}
+.ad .sm{font-size:12.5px;color:var(--muted);margin-top:auto;padding-top:6px}
+.skel{background:linear-gradient(90deg,#e3e8e5,#eef1ef,#e3e8e5);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--r);aspect-ratio:3/4}
 @keyframes sk{to{background-position:-200% 0}}
-.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--muted)}
-.empty div{font-size:44px;margin-bottom:6px}
+.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--muted);background:#fff;border-radius:var(--r)}
+.empty .e{font-size:46px;margin-bottom:6px}
+.more{display:block;margin:20px auto 0;min-width:220px}
 
-/* sheets / modals */
-.sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(20,22,21,.5);align-items:flex-end;justify-content:center}
+/* sheets */
+.sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(15,24,19,.55);align-items:flex-end;justify-content:center}
 .sheet.open{display:flex}
-.panel{background:var(--bg);width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;animation:up .22s ease}
-@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:22px;max-height:90vh}}
-@keyframes up{from{transform:translateY(30px);opacity:.4}}
-.phead{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel{background:var(--bg);width:100%;max-width:1020px;max-height:96vh;overflow:auto;border-radius:20px 20px 0 0;animation:up .2s ease;overscroll-behavior:contain}
+.panel.narrow{max-width:640px}
+@media(min-width:760px){.sheet{align-items:center;padding:20px}.panel{border-radius:18px;max-height:92vh}}
+@keyframes up{from{transform:translateY(24px);opacity:.4}}
+.phead{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
 .phead h2{margin:0;font-size:18px}
-.x{width:38px;height:38px;border-radius:50%;border:0;background:#e7e1d4;font-size:20px;line-height:1}
+.x{width:38px;height:38px;border-radius:50%;border:0;background:#dde4df;font-size:22px;line-height:1}
 .pbody{padding:16px}
 
 /* detail */
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#111;scrollbar-width:none}
+.dgrid{display:grid;gap:12px;padding:14px}
+.dleft,.dright{display:contents}
+.dleft>.gw{order:1}.dright>.info{order:2}.dleft>.dsc{order:3}.dright>.safe{order:4}
+@media(min-width:820px){
+  .gal img{height:min(58vh,440px)}
+  .dgrid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
+  .dleft,.dright{display:flex;flex-direction:column;gap:12px}
+  .dright{position:sticky;top:70px}
+}
+.box{background:#fff;border-radius:var(--r);padding:16px}
+.gw{background:#fff;border-radius:var(--r);overflow:hidden;position:relative}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#0f1713}
 .gal::-webkit-scrollbar{display:none}
-.gal img{flex:none;width:100%;max-height:60vh;object-fit:contain;scroll-snap-align:center;background:#111}
-.gal .noph{width:100%;aspect-ratio:16/9;display:grid;place-items:center;font-size:70px;background:#ece6d9}
-.dots{text-align:center;font-size:12px;color:var(--muted);padding-top:6px}
-.dprice{font-size:26px;font-weight:800;margin:6px 0 2px}
-.dtitle{font-size:19px;margin:0 0 8px}
+.gal img{flex:none;width:100%;height:min(44vh,360px);object-fit:contain;scroll-snap-align:center}
+.gal .noph{flex:none;width:100%;height:260px;display:grid;place-items:center;font-size:84px;background:var(--brand-l)}
+.gcnt{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 8px;border-radius:8px}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.25);display:none}
+@media(min-width:820px){.arr{display:block}}
+.arr.l{left:10px}.arr.r{right:10px}
+.thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto}
+.thumbs button{flex:none;width:64px;height:48px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#eee;opacity:.7}
+.thumbs button.on{border-color:var(--acc);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.dpr{font-size:30px;font-weight:800;margin:0 0 4px}
+.dtt{font-size:19px;margin:0 0 10px;font-weight:600;word-wrap:break-word}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.tag{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:13px;color:var(--muted)}
-.desc{background:#fff;border-radius:14px;padding:14px;white-space:pre-wrap;word-wrap:break-word;margin-bottom:14px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.actions .btn{padding:14px}
-.small-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:6px}
-.small-actions button{background:none;border:0;color:var(--muted);font-size:14px;padding:8px 2px}
-.small-actions .del{color:var(--danger);font-weight:600}
+.tag{background:#eef1ef;border-radius:8px;padding:4px 9px;font-size:13px;color:var(--muted)}
+.acts{display:grid;gap:8px}
+.acts .btn{padding:14px}
+.phone-line{text-align:center;color:var(--muted);font-size:14px;margin-top:2px}
+.sm-acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.sm-acts button{background:none;border:0;color:var(--muted);font-size:13px;padding:8px 0;white-space:nowrap}
+.sm-acts .del{color:var(--danger);font-weight:700}
+.dsc h3,.safe h3{margin:0 0 8px;font-size:17px}
+.dsc p{margin:0;white-space:pre-wrap;word-wrap:break-word}
+.safe{background:#fff8ec;border:1px solid #f4dcb4}
+.safe ul{margin:0;padding-left:18px;font-size:14px;color:#5b4a2a}
+.safe li{margin:4px 0}
 
 /* form */
 .f{display:flex;flex-direction:column;gap:14px}
 .f label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
 .f label small{font-weight:400;color:var(--muted)}
-.f input[type=text],.f input[type=tel],.f input[type=number],.f select,.f textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;outline:0;font-weight:400;font-size:16px}
+.f input[type=text],.f input[type=tel],.f input[type=number],.f select,.f textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;outline:0;font-weight:400;font-size:16px}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--brand)}
 .f textarea{min-height:110px;resize:vertical}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .check{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-weight:400!important}
 .check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--brand)}
 .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.pbox{aspect-ratio:1;border-radius:12px;background:#fff;border:1.5px dashed #cfc6b3;display:grid;place-items:center;position:relative;overflow:hidden;font-size:26px;color:var(--muted)}
+.pbox{aspect-ratio:1;border-radius:10px;background:#fff;border:1.5px dashed #b8c4bc;display:grid;place-items:center;position:relative;overflow:hidden;font-size:26px;color:var(--muted)}
 .pbox img{width:100%;height:100%;object-fit:cover}
 .pbox .rm{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:1}
-.rules{background:#fff8e6;border:1px solid #f1dfae;border-radius:12px;padding:12px;font-size:14px}
+.rules{background:#fff8ec;border:1px solid #f4dcb4;border-radius:10px;padding:12px;font-size:14px}
 .rules b{display:block;margin-bottom:4px}
 .err{color:var(--danger);font-size:14px;min-height:1em}
 .priceopts{display:flex;gap:6px;flex-wrap:wrap}
 .priceopts button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px}
 .priceopts button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#1d2321;color:#fff;padding:12px 18px;border-radius:12px;z-index:90;transition:.25s;max-width:92vw;text-align:center;font-size:15px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#14201a;color:#fff;padding:12px 18px;border-radius:12px;z-index:90;transition:.25s;max-width:92vw;text-align:center;font-size:15px}
 .toast.show{transform:translateX(-50%) translateY(0)}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 14px 40px}
-footer a{color:var(--brand);text-decoration:none;font-weight:600}
-.fab{position:fixed;right:16px;bottom:18px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.2);border-radius:999px;padding:15px 20px;font-size:16px}
-@media(min-width:700px){.fab{display:none}}
-.hide-sm{display:none}
-@media(min-width:700px){.hide-sm{display:inline-flex}}
+footer{background:#fff;margin-top:30px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--brand);font-weight:600;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#" id="home">
-      <span class="mark">Т</span>
-      <span><b>Талас Алабасы</b><small>Базар · бесплатные объявления</small></span>
+    <a class="logo" href="#" id="home" aria-label="Талас Базар — на главную">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1d6b45"/><path d="M8 48 24 22l9 14 6-9 17 21z" fill="#fff"/><circle cx="46" cy="18" r="5" fill="#f26b21"/></svg>
+      <b>Талас <i>Базар</i></b>
     </a>
-    <button class="btn btn-ghost" id="myBtn" title="Мои объявления">⭐ <span class="hide-sm">Мои</span></button>
-    <button class="btn btn-gold hide-sm" id="postBtnTop">+ Подать объявление</button>
+    <button class="hbtn" id="favBtn" aria-label="Избранное">♡ <span class="long">Избранное</span><span class="n" id="favN" hidden></span></button>
+    <button class="hbtn" id="myBtn" aria-label="Мои объявления">👤 <span class="long">Мои</span></button>
+    <button class="btn btn-acc" id="postBtn"><span class="short">+ Подать</span><span class="long">Подать объявление</span></button>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="tools">
-    <div class="search">
-      <span>🔎</span>
-      <input id="q" type="search" placeholder="Поиск: корова, торт, сантехник…" autocomplete="off">
+<section class="hero">
+  <div class="wrap">
+    <h1>Базар Талас Алабасы</h1>
+    <p>Бесплатные объявления нашей округи: продай, купи, предложи услугу.</p>
+    <div class="sbox">
+      <label class="in">🔎 <input id="q" type="search" placeholder="Что ищете? Корова, мёд, сантехник…" autocomplete="off"></label>
+      <label class="sel">📍 <select id="locSel"><option value="">Вся округа</option></select></label>
+      <button class="btn btn-acc" id="go">Найти</button>
     </div>
-    <div class="chips" id="chips"></div>
   </div>
-  <div class="meta-row"><span id="count">Загрузка…</span><button id="reload">↻ Обновить</button></div>
+</section>
+
+<main class="wrap">
+  <nav class="cats" id="cats" aria-label="Категории"></nav>
+
+  <div class="filters">
+    <select id="sort" aria-label="Сортировка">
+      <option value="new">Сначала новые</option>
+      <option value="asc">Сначала дешевле</option>
+      <option value="desc">Сначала дороже</option>
+    </select>
+    <input id="pmin" type="number" inputmode="numeric" min="0" placeholder="Цена от, ₸">
+    <input id="pmax" type="number" inputmode="numeric" min="0" placeholder="Цена до, ₸">
+    <label class="chk"><input type="checkbox" id="onlyPh"> Только с фото</label>
+    <span class="sp"></span>
+    <button class="rs" id="reset">Сбросить</button>
+  </div>
+
+  <div class="head"><h2 id="title">Свежие объявления</h2><span id="count"></span></div>
   <div class="grid" id="grid"></div>
+  <button class="btn btn-soft more" id="more" hidden>Показать ещё</button>
 </main>
 
 <footer>
-  Подать объявление — бесплатно. Объявление висит 30 дней.<br>
-  Сайт сделал Муса · <a href="https://wa.me/77075269442" target="_blank" rel="noopener">хочу такой же сайт</a>
+  <div class="wrap">
+    <span>Подать объявление — бесплатно. Объявление висит 30 дней.</span>
+    <span>Сайт сделал Муса · <a href="https://wa.me/77075269442" target="_blank" rel="noopener">хочу такой же сайт</a></span>
+  </div>
 </footer>
-
-<button class="btn btn-gold fab" id="postBtn">+ Подать</button>
 
 <!-- detail -->
 <div class="sheet" id="detail"><div class="panel">
-  <div class="phead"><h2 id="dHead">Объявление</h2><button class="x" data-close>×</button></div>
+  <div class="phead"><h2 id="dHead">Объявление</h2><button class="x" data-close aria-label="Закрыть">×</button></div>
   <div id="dBody"></div>
 </div></div>
 
 <!-- post form -->
-<div class="sheet" id="post"><div class="panel">
-  <div class="phead"><h2>Новое объявление</h2><button class="x" data-close>×</button></div>
+<div class="sheet" id="post"><div class="panel narrow">
+  <div class="phead"><h2>Новое объявление</h2><button class="x" data-close aria-label="Закрыть">×</button></div>
   <div class="pbody">
     <form class="f" id="form" novalidate>
       <div>
-        <div style="font-weight:600;font-size:14px;margin-bottom:6px">Фото <small style="font-weight:400;color:var(--muted)">до 4 штук</small></div>
+        <div style="font-weight:600;font-size:14px;margin-bottom:6px">Фото <small style="font-weight:400;color:var(--muted)">до 4 штук — с фото покупают быстрее</small></div>
         <div class="photos" id="photos"></div>
         <input type="file" id="file" accept="image/*" multiple hidden>
       </div>
@@ -189,7 +271,7 @@ footer a{color:var(--brand);text-decoration:none;font-weight:600}
       </label>
       <label>Село / город
         <input type="text" name="location" maxlength="40" placeholder="Например: Каратау" list="places">
-        <datalist id="places"><option>Каратау</option><option>Тараз</option></datalist>
+        <datalist id="places"><option>Тараз</option><option>Каратау</option><option>Жанатас</option><option>Шу</option><option>Мерке</option></datalist>
       </label>
       <label>Описание <small>возраст, состояние, адрес, когда звонить</small>
         <textarea name="description" maxlength="1500" placeholder="Расскажите подробнее…"></textarea>
@@ -204,7 +286,7 @@ footer a{color:var(--brand);text-decoration:none;font-weight:600}
       </div>
       <label class="check"><input type="checkbox" name="agree" required> Моё объявление честное и не нарушает правила</label>
       <div class="err" id="err"></div>
-      <button class="btn btn-main" id="submit" type="submit" style="padding:15px;font-size:17px">Опубликовать бесплатно</button>
+      <button class="btn btn-acc" id="submit" type="submit" style="padding:15px;font-size:17px">Опубликовать бесплатно</button>
     </form>
   </div>
 </div></div>
@@ -212,32 +294,30 @@ footer a{color:var(--brand);text-decoration:none;font-weight:600}
 <div class="toast" id="toast"></div>
 
 <script>
+{
 const SB_URL = "https://lftfqoqnywdzasrxfqtn.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmdGZxb3FueXdkemFzcnhmcXRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzODMzMzYsImV4cCI6MjEwOTk1OTMzNn0.aWir-QnSecgU6Z1s-Nj_Cpdkal44JQ2Q0OgaZ5Eo9EE";
 const BUCKET = "alabasy";
 const H = {apikey: SB_KEY, Authorization: "Bearer " + SB_KEY};
+const PAGE = 20;
 
 const CATS = [
-  {id:"mal", n:"Мал / скот", e:"🐄"},
-  {id:"food", n:"Продукты", e:"🍯"},
-  {id:"services", n:"Услуги", e:"🛠️"},
-  {id:"auto", n:"Авто", e:"🚗"},
-  {id:"home", n:"Жильё, участки", e:"🏠"},
-  {id:"things", n:"Вещи", e:"📦"},
-  {id:"work", n:"Работа", e:"💼"},
-  {id:"other", n:"Другое", e:"✨"},
+  {id:"mal", n:"Скот", e:"🐄"}, {id:"food", n:"Продукты", e:"🍯"}, {id:"services", n:"Услуги", e:"🛠️"},
+  {id:"auto", n:"Авто", e:"🚗"}, {id:"home", n:"Жильё", e:"🏠"}, {id:"things", n:"Вещи", e:"📦"},
+  {id:"work", n:"Работа", e:"💼"}, {id:"other", n:"Другое", e:"✨"},
 ];
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
-
 const $ = s => document.querySelector(s);
-let ADS = [], cat = "all", onlyMine = false, photos = [], priceMode = "sum";
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9.1C1 8.5 3 5 6.4 5c2 0 3.6 1.1 4.6 2.7h2C14 6.1 15.6 5 17.6 5 21 5 23 8.5 21.3 11.9 19 16.4 12 21 12 21z"/></svg>';
+
+let ADS = [], cat = "all", view = "all", shown = PAGE, photos = [], priceMode = "sum";
 
 /* ---------- utils ---------- */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = p => p == null ? "Договорная" : p === 0 ? "Бесплатно" : p.toLocaleString("ru-RU").replace(/,/g, " ") + " ₸";
 function ago(d){
-  const t = new Date(d), now = new Date();
-  const day = 864e5, start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const t = new Date(d), now = new Date(), day = 864e5;
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const hm = t.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
   if (t >= start) return "сегодня " + hm;
   if (t >= start - day) return "вчера " + hm;
@@ -247,15 +327,17 @@ function normPhone(v){
   let d = String(v).replace(/\D/g, "");
   if (d.length === 11 && d[0] === "8") d = "7" + d.slice(1);
   if (d.length === 10) d = "7" + d;
-  return /^7\d{10}$/.test(d) ? d : null;
+  return (/^7\d{10}$/.test(d) || /^996\d{9}$/.test(d)) ? d : null;
 }
-const showPhone = d => `+7 ${d.slice(1,4)} ${d.slice(4,7)} ${d.slice(7,9)} ${d.slice(9,11)}`;
+const showPhone = d => d[0] === "7" ? `+7 ${d.slice(1,4)} ${d.slice(4,7)} ${d.slice(7,9)} ${d.slice(9,11)}` : "+" + d;
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("show"),2600); }
 const store = {
   get(k,def){ try{ return JSON.parse(localStorage.getItem(k)) ?? def }catch(e){ return def } },
   set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
 };
 const myKeys = () => store.get("alabasy_my", {});
+const favs = () => store.get("alabasy_fav", []);
+const isNew = a => Date.now() - new Date(a.created_at) < 864e5;
 
 /* ---------- api ---------- */
 async function api(path, opt = {}){
@@ -266,94 +348,149 @@ async function api(path, opt = {}){
 const loadAds = () => api("/rest/v1/alabasy_ads?select=id,created_at,title,category,price,location,description,phone,whatsapp,photos&order=created_at.desc&limit=500");
 
 /* ---------- list ---------- */
-function renderChips(){
+function renderCats(){
   const counts = {}; ADS.forEach(a => counts[a.category] = (counts[a.category]||0) + 1);
   const all = [{id:"all", n:"Все", e:"🧺"}, ...CATS];
-  $("#chips").innerHTML = all.map(c => {
+  $("#cats").innerHTML = all.map(c => {
     const k = c.id === "all" ? ADS.length : (counts[c.id]||0);
-    return `<button class="chip ${cat===c.id && !onlyMine?"on":""}" data-c="${c.id}">${c.e} ${c.n}${k?` · ${k}`:""}</button>`;
+    return `<button class="cat ${cat===c.id&&view==="all"?"on":""}" data-c="${c.id}"><span class="c">${c.e}</span>${c.n}<small>${k}</small></button>`;
   }).join("");
+}
+function fillLocs(){
+  const m = new Map(); ADS.forEach(a => { const l = (a.location||"").trim(); if (l) m.set(l.toLowerCase(), l); });
+  const cur = $("#locSel").value;
+  $("#locSel").innerHTML = `<option value="">Вся округа</option>` + [...m].sort((a,b)=>a[1].localeCompare(b[1],"ru")).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("");
+  $("#locSel").value = [...m.keys()].includes(cur) ? cur : "";
 }
 function filtered(){
-  const q = $("#q").value.trim().toLowerCase();
-  const mine = myKeys();
-  return ADS.filter(a =>
-    (!onlyMine || mine[a.id]) &&
-    (onlyMine || cat === "all" || a.category === cat) &&
+  const q = $("#q").value.trim().toLowerCase(), loc = $("#locSel").value;
+  const pmin = $("#pmin").value === "" ? null : +$("#pmin").value, pmax = $("#pmax").value === "" ? null : +$("#pmax").value;
+  const ph = $("#onlyPh").checked, mine = myKeys(), fv = favs(), sort = $("#sort").value;
+  let l = ADS.filter(a =>
+    (view !== "mine" || mine[a.id]) && (view !== "fav" || fv.includes(a.id)) &&
+    (view !== "all" || cat === "all" || a.category === cat) &&
+    (!loc || (a.location||"").trim().toLowerCase() === loc) &&
+    (!ph || (a.photos && a.photos.length)) &&
+    (pmin == null || (a.price != null && a.price >= pmin)) &&
+    (pmax == null || (a.price != null && a.price <= pmax)) &&
     (!q || (a.title+" "+(a.description||"")+" "+(a.location||"")).toLowerCase().includes(q))
   );
+  if (sort === "asc") l.sort((a,b) => (a.price ?? 1e12) - (b.price ?? 1e12));
+  if (sort === "desc") l.sort((a,b) => (b.price ?? -1) - (a.price ?? -1));
+  return l;
+}
+function card(a){
+  const c = CAT[a.category] || CAT.other, on = favs().includes(a.id);
+  const ph = a.photos && a.photos.length
+    ? `<img loading="lazy" src="${esc(a.photos[0])}" alt="">${a.photos.length>1?`<span class="cnt">📷 ${a.photos.length}</span>`:""}`
+    : c.e;
+  return `<article class="ad" data-id="${a.id}"><div class="ph">${ph}${isNew(a)?'<span class="new">Новое</span>':""}
+    <button class="heart ${on?"on":""}" data-fav="${a.id}" aria-label="В избранное">${HEART}</button></div>
+    <div class="bd"><div class="tt">${esc(a.title)}</div><div class="pr">${money(a.price)}</div>
+    <div class="sm">${a.location?esc(a.location)+" · ":""}${ago(a.created_at)}</div></div></article>`;
 }
 function render(){
-  renderChips();
+  renderCats();
+  const fv = favs().length; $("#favN").hidden = !fv; $("#favN").textContent = fv;
+  $("#favBtn").classList.toggle("on", view === "fav"); $("#myBtn").classList.toggle("on", view === "mine");
   const list = filtered();
-  $("#count").textContent = onlyMine ? `Мои объявления: ${list.length}` : `Объявлений: ${list.length}`;
+  $("#title").textContent = view === "fav" ? "Избранное" : view === "mine" ? "Мои объявления" : cat === "all" ? "Свежие объявления" : CAT[cat].n;
+  $("#count").textContent = "Найдено: " + list.length;
   if (!list.length){
-    $("#grid").innerHTML = `<div class="empty"><div>${onlyMine?"⭐":"🌾"}</div>${onlyMine?"Вы ещё ничего не подавали с этого телефона.":"Пока ничего нет."}<br><br><button class="btn btn-gold" onclick="openPost()">+ Подать объявление</button></div>`;
-    return;
+    const t = view === "fav" ? ["♡","Нажмите на сердечко у объявления — оно появится здесь."]
+      : view === "mine" ? ["👤","Вы ещё ничего не подавали с этого телефона."] : ["🌾","Ничего не нашли. Попробуйте изменить поиск."];
+    $("#grid").innerHTML = `<div class="empty"><div class="e">${t[0]}</div>${t[1]}<br><br><button class="btn btn-acc" onclick="document.getElementById('postBtn').click()">+ Подать объявление</button></div>`;
+    $("#more").hidden = true; return;
   }
-  $("#grid").innerHTML = list.map(a => {
-    const c = CAT[a.category] || CAT.other;
-    const ph = a.photos && a.photos.length
-      ? `<img loading="lazy" src="${esc(a.photos[0])}" alt="">${a.photos.length>1?`<span class="cnt">📷 ${a.photos.length}</span>`:""}`
-      : c.e;
-    return `<button class="ad" data-id="${a.id}">
-      <div class="ph">${ph}</div>
-      <div class="bd"><div class="pr">${money(a.price)}</div><div class="tt">${esc(a.title)}</div>
-      <div class="sm">${a.location?esc(a.location)+" · ":""}${ago(a.created_at)}</div></div>
-    </button>`;
-  }).join("");
+  $("#grid").innerHTML = list.slice(0, shown).map(card).join("");
+  $("#more").hidden = list.length <= shown;
 }
+function rerender(resetShown = true){ if (resetShown) shown = PAGE; render(); }
 async function refresh(){
-  $("#grid").innerHTML = Array(8).fill('<div class="skel"></div>').join("");
-  try{ ADS = await loadAds(); render(); openFromHash(); }
-  catch(e){ $("#grid").innerHTML = `<div class="empty"><div>📶</div>Не получилось загрузить. Проверьте интернет.<br><br><button class="btn btn-soft" onclick="refresh()">Попробовать снова</button></div>`; $("#count").textContent=""; }
+  $("#grid").innerHTML = Array(10).fill('<div class="skel"></div>').join("");
+  try{ ADS = await loadAds(); fillLocs(); render(); openFromHash(); }
+  catch(e){ $("#grid").innerHTML = `<div class="empty"><div class="e">📶</div>Не получилось загрузить. Проверьте интернет.<br><br><button class="btn btn-soft" id="retry">Попробовать снова</button></div>`; $("#count").textContent = ""; $("#retry").onclick = refresh; }
+}
+function toggleFav(id){
+  const f = favs(), i = f.indexOf(id);
+  if (i >= 0) f.splice(i,1); else f.push(id);
+  store.set("alabasy_fav", f);
+  if (view === "fav") render(); else {
+    document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.classList.toggle("on", i < 0));
+    const n = f.length; $("#favN").hidden = !n; $("#favN").textContent = n;
+  }
+  toast(i < 0 ? "Добавлено в избранное" : "Убрано из избранного");
 }
 
 /* ---------- detail ---------- */
-function openSheet(id){ $(id).classList.add("open"); document.body.style.overflow="hidden"; }
-function closeSheets(){ document.querySelectorAll(".sheet.open").forEach(s=>s.classList.remove("open")); document.body.style.overflow=""; if (location.hash.startsWith("#ad-")) history.replaceState(null,"",location.pathname+location.search); }
+function openSheet(id){ $(id).classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeSheets(){
+  document.querySelectorAll(".sheet.open").forEach(s => s.classList.remove("open")); document.body.style.overflow = "";
+  if (location.hash.startsWith("#ad-")) history.replaceState(null, "", location.pathname + location.search);
+}
 function openAd(id){
   const a = ADS.find(x => String(x.id) === String(id));
   if (!a){ toast("Объявление снято или устарело"); return; }
-  const c = CAT[a.category] || CAT.other;
-  const mine = myKeys()[a.id];
-  const reported = store.get("alabasy_rep", []).includes(a.id);
-  const gal = a.photos && a.photos.length
-    ? `<div class="gal" id="gal">${a.photos.map(p=>`<img src="${esc(p)}" alt="">`).join("")}</div>${a.photos.length>1?`<div class="dots" id="dots">1 / ${a.photos.length} · листайте →</div>`:""}`
-    : `<div class="gal"><div class="noph">${c.e}</div></div>`;
+  const c = CAT[a.category] || CAT.other, mine = myKeys()[a.id], reported = store.get("alabasy_rep", []).includes(a.id);
+  const n = (a.photos || []).length;
+  const gal = n ? a.photos.map(p => `<img src="${esc(p)}" alt="">`).join("") : `<div class="noph">${c.e}</div>`;
   const waText = encodeURIComponent(`Ассаляму алейкум! Пишу по объявлению «${a.title}» на базаре Талас Алабасы. Ещё актуально?`);
   $("#dHead").textContent = c.e + " " + c.n;
-  $("#dBody").innerHTML = `${gal}<div class="pbody">
-    <div class="dprice">${money(a.price)}</div>
-    <h3 class="dtitle">${esc(a.title)}</h3>
-    <div class="tags">${a.location?`<span class="tag">📍 ${esc(a.location)}</span>`:""}<span class="tag">🕒 ${ago(a.created_at)}</span><span class="tag">№ ${a.id}</span></div>
-    ${a.description?`<div class="desc">${esc(a.description)}</div>`:""}
-    <div class="actions">
-      <a class="btn btn-main" href="tel:+${a.phone}">📞 Позвонить</a>
-      ${a.whatsapp?`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${a.phone}?text=${waText}">WhatsApp</a>`:`<button class="btn btn-soft" id="copyPh">Скопировать номер</button>`}
+  $("#dBody").innerHTML = `<div class="dgrid">
+    <div class="dleft">
+      <div class="gw"><div class="gal" id="gal">${gal}</div>
+        ${n>1?`<button class="arr l" id="pv" aria-label="Назад">‹</button><button class="arr r" id="nx" aria-label="Вперёд">›</button><span class="gcnt" id="gc">1 / ${n}</span>`:""}
+        ${n>1?`<div class="thumbs" id="th">${a.photos.map((p,i)=>`<button class="${i?"":"on"}" data-i="${i}"><img src="${esc(p)}" alt=""></button>`).join("")}</div>`:""}
+      </div>
+      ${a.description?`<div class="box dsc"><h3>Описание</h3><p>${esc(a.description)}</p></div>`:""}
     </div>
-    <div style="text-align:center;color:var(--muted);font-size:14px">${showPhone(a.phone)}</div>
-    <div class="small-actions">
-      <button id="share">🔗 Поделиться</button>
-      ${mine?`<button class="del" id="del">🗑 Снять объявление</button>`:`<button id="rep" ${reported?"disabled":""}>${reported?"Жалоба отправлена":"⚠️ Пожаловаться"}</button>`}
-    </div>
-  </div>`;
+    <div class="dright">
+      <div class="box info">
+        <div class="dpr">${money(a.price)}</div>
+        <h3 class="dtt">${esc(a.title)}</h3>
+        <div class="tags">${a.location?`<span class="tag">📍 ${esc(a.location)}</span>`:""}<span class="tag">🕒 ${ago(a.created_at)}</span><span class="tag">ID ${a.id}</span></div>
+        <div class="acts">
+          <a class="btn btn-main" href="tel:+${a.phone}">📞 Позвонить</a>
+          ${a.whatsapp?`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${a.phone}?text=${waText}">Написать в WhatsApp</a>`:`<button class="btn btn-soft" id="copyPh">Скопировать номер</button>`}
+        </div>
+        <div class="phone-line">${showPhone(a.phone)}</div>
+        <div class="sm-acts">
+          <button id="fv">${favs().includes(a.id)?"♥ В избранном":"♡ В избранное"}</button>
+          <button id="share">🔗 Поделиться</button>
+          ${mine?`<button class="del" id="del">🗑 Снять</button>`:`<button id="rep" ${reported?"disabled":""}>${reported?"Жалоба отправлена":"⚠️ Пожаловаться"}</button>`}
+        </div>
+      </div>
+      <div class="box safe"><h3>Безопасная покупка</h3><ul>
+        <li>Встречайтесь днём и в людном месте.</li>
+        <li>Осмотрите товар или животное до оплаты.</li>
+        <li>Не отправляйте предоплату незнакомым людям.</li>
+        <li>Если что-то смущает — нажмите «Пожаловаться».</li></ul></div>
+    </div></div>`;
   history.replaceState(null, "", "#ad-" + a.id);
-  openSheet("#detail");
+  openSheet("#detail"); $("#detail .panel").scrollTop = 0;
 
   const g = $("#gal");
-  if (g && a.photos.length > 1) g.addEventListener("scroll", () => { $("#dots").textContent = `${Math.round(g.scrollLeft/g.clientWidth)+1} / ${a.photos.length}`; }, {passive:true});
+  if (n > 1){
+    const go = i => g.scrollTo({left: i * g.clientWidth, behavior: "smooth"});
+    g.addEventListener("scroll", () => {
+      const i = Math.round(g.scrollLeft / g.clientWidth); $("#gc").textContent = `${i+1} / ${n}`;
+      document.querySelectorAll("#th button").forEach((b,k) => b.classList.toggle("on", k === i));
+    }, {passive:true});
+    $("#pv").onclick = () => go(Math.max(0, Math.round(g.scrollLeft/g.clientWidth) - 1));
+    $("#nx").onclick = () => go(Math.min(n-1, Math.round(g.scrollLeft/g.clientWidth) + 1));
+    $("#th").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); };
+  }
   $("#copyPh") && ($("#copyPh").onclick = () => copy(showPhone(a.phone), "Номер скопирован"));
+  $("#fv").onclick = () => { toggleFav(a.id); $("#fv").textContent = favs().includes(a.id) ? "♥ В избранном" : "♡ В избранное"; };
   $("#share").onclick = () => share(a);
   $("#del") && ($("#del").onclick = () => delAd(a.id, mine));
   $("#rep") && ($("#rep").onclick = () => report(a.id));
 }
 function copy(text, msg){
-  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(()=>toast(msg)).catch(()=>{ prompt("Скопируйте:", text); });
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast(msg)).catch(() => { prompt("Скопируйте:", text); });
 }
 function share(a){
-  const url = location.href.split("#")[0] + "#ad-" + a.id;
-  const text = `${a.title} — ${money(a.price)}`;
+  const url = location.href.split("#")[0] + "#ad-" + a.id, text = `${a.title} — ${money(a.price)}`;
   if (navigator.share) navigator.share({title:text, text, url}).catch(()=>{});
   else copy(text + "\n" + url, "Ссылка скопирована — вставьте в группу");
 }
@@ -363,7 +500,7 @@ async function delAd(id, key){
     const ok = await api("/rest/v1/rpc/alabasy_delete", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({p_id:id, p_key:key})});
     if (!ok) throw new Error("Не получилось снять");
     const m = myKeys(); delete m[id]; store.set("alabasy_my", m);
-    ADS = ADS.filter(a => a.id !== id); closeSheets(); render(); toast("Объявление снято");
+    ADS = ADS.filter(a => a.id !== id); fillLocs(); closeSheets(); render(); toast("Объявление снято");
   }catch(e){ toast(e.message); }
 }
 async function report(id){
@@ -377,10 +514,10 @@ async function report(id){
 function openFromHash(){ const m = location.hash.match(/^#ad-(\d+)$/); if (m) openAd(m[1]); }
 
 /* ---------- post form ---------- */
-function openPost(){ closeSheets(); renderPhotos(); $("#err").textContent=""; openSheet("#post"); }
+function openPost(){ closeSheets(); renderPhotos(); $("#err").textContent = ""; openSheet("#post"); }
 function renderPhotos(){
-  const boxes = photos.map((p,i)=>`<div class="pbox"><img src="${p.url}" alt=""><button type="button" class="rm" data-rm="${i}">×</button></div>`);
-  if (photos.length < 4) boxes.push(`<button type="button" class="pbox" id="addPh">📷</button>`);
+  const boxes = photos.map((p,i) => `<div class="pbox"><img src="${p.url}" alt=""><button type="button" class="rm" data-rm="${i}">×</button></div>`);
+  if (photos.length < 4) boxes.push(`<button type="button" class="pbox" id="addPh" aria-label="Добавить фото">📷</button>`);
   while (boxes.length < 4) boxes.push(`<div class="pbox" style="border-style:solid;opacity:.4"></div>`);
   $("#photos").innerHTML = boxes.join("");
 }
@@ -388,7 +525,7 @@ function shrink(file){
   return new Promise((res, rej) => {
     const img = new Image(), u = URL.createObjectURL(file);
     img.onload = () => {
-      const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height));
+      const k = Math.min(1, 1280 / Math.max(img.width, img.height));
       const c = document.createElement("canvas"); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
       c.toBlob(b => b ? res(b) : rej(new Error("Фото не читается")), "image/jpeg", 0.8);
@@ -409,7 +546,7 @@ async function uploadPhoto(blob){
   await api(`/storage/v1/object/${BUCKET}/${name}`, {method:"POST", headers:{"Content-Type":"image/jpeg","x-upsert":"false"}, body:blob});
   return `${SB_URL}/storage/v1/object/public/${BUCKET}/${name}`;
 }
-function randKey(){ const a = new Uint8Array(16); crypto.getRandomValues(a); return [...a].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+function randKey(){ const a = new Uint8Array(16); crypto.getRandomValues(a); return [...a].map(x => x.toString(16).padStart(2,"0")).join(""); }
 
 async function submit(e){
   e.preventDefault();
@@ -439,7 +576,7 @@ async function submit(e){
     store.set("alabasy_phone", f.phone.value);
     f.reset(); photos = []; setPriceMode("sum"); prefill();
     toast("Готово! Объявление опубликовано 🎉");
-    ADS = await loadAds(); cat = "all"; onlyMine = false; render(); closeSheets(); openAd(res.id);
+    ADS = await loadAds(); fillLocs(); cat = "all"; view = "all"; rerender(); closeSheets(); openAd(res.id);
   }catch(ex){
     err.textContent = /limit/.test(ex.message) ? "С одного номера можно не больше 5 объявлений в сутки." : "Не получилось: " + ex.message;
   }finally{ btn.disabled = false; btn.textContent = "Опубликовать бесплатно"; }
@@ -447,19 +584,27 @@ async function submit(e){
 function setPriceMode(m){
   priceMode = m;
   document.querySelectorAll("#priceOpts button").forEach(b => b.classList.toggle("on", b.dataset.p === m));
-  const inp = $("#form").price; inp.style.display = m === "sum" ? "" : "none";
+  $("#form").price.style.display = m === "sum" ? "" : "none";
 }
 function prefill(){ const p = store.get("alabasy_phone", ""); if (p) $("#form").phone.value = p; }
 
 /* ---------- events ---------- */
-$("#catSel").innerHTML = `<option value="">— выберите —</option>` + CATS.map(c=>`<option value="${c.id}">${c.e} ${c.n}</option>`).join("");
-$("#chips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; cat = b.dataset.c; onlyMine = false; render(); };
-$("#grid").onclick = e => { const b = e.target.closest(".ad"); if (b) openAd(b.dataset.id); };
-$("#q").oninput = render;
-$("#reload").onclick = refresh;
-$("#myBtn").onclick = () => { onlyMine = !onlyMine; render(); window.scrollTo({top:0,behavior:"smooth"}); };
-$("#home").onclick = e => { e.preventDefault(); cat="all"; onlyMine=false; $("#q").value=""; closeSheets(); render(); };
-$("#postBtn").onclick = $("#postBtnTop").onclick = openPost;
+$("#catSel").innerHTML = `<option value="">— выберите —</option>` + CATS.map(c => `<option value="${c.id}">${c.e} ${c.n}</option>`).join("");
+$("#cats").onclick = e => { const b = e.target.closest(".cat"); if (!b) return; cat = b.dataset.c; view = "all"; rerender(); };
+$("#grid").onclick = e => {
+  const h = e.target.closest("[data-fav]"); if (h){ e.stopPropagation(); toggleFav(+h.dataset.fav); return; }
+  const a = e.target.closest(".ad"); if (a) openAd(a.dataset.id);
+};
+$("#q").oninput = () => rerender();
+$("#go").onclick = () => { rerender(); $("#title").scrollIntoView({behavior:"smooth"}); };
+$("#q").onkeydown = e => { if (e.key === "Enter") $("#go").click(); };
+["#locSel","#sort","#pmin","#pmax","#onlyPh"].forEach(s => $(s).addEventListener("input", () => rerender()));
+$("#reset").onclick = () => { $("#q").value = ""; $("#locSel").value = ""; $("#sort").value = "new"; $("#pmin").value = ""; $("#pmax").value = ""; $("#onlyPh").checked = false; cat = "all"; view = "all"; rerender(); };
+$("#more").onclick = () => { shown += PAGE; render(); };
+$("#favBtn").onclick = () => { view = view === "fav" ? "all" : "fav"; rerender(); window.scrollTo({top:0,behavior:"smooth"}); };
+$("#myBtn").onclick = () => { view = view === "mine" ? "all" : "mine"; rerender(); window.scrollTo({top:0,behavior:"smooth"}); };
+$("#home").onclick = e => { e.preventDefault(); $("#reset").click(); closeSheets(); window.scrollTo({top:0,behavior:"smooth"}); };
+$("#postBtn").onclick = openPost;
 $("#photos").onclick = e => {
   const rm = e.target.closest("[data-rm]");
   if (rm){ const [p] = photos.splice(+rm.dataset.rm, 1); URL.revokeObjectURL(p.url); renderPhotos(); return; }
@@ -474,6 +619,7 @@ window.addEventListener("hashchange", openFromHash);
 
 prefill();
 refresh();
+}
 </script>
 </body>
 </html>
