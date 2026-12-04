@@ -788,7 +788,7 @@ function render(){
 function setView(v, keepScroll){
   view = v; document.body.dataset.view = v; shown = PAGE;
   document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === (v === "list" ? (listKind === "seller" ? "home" : listKind === "mine" || listKind === "off" ? "mine" : "profile") : v)));
-  render(); if (!keepScroll) window.scrollTo(0, 0);
+  render(); if (!keepScroll) window.scrollTo(0, 0); syncGuard();
   if ((v === "profile" || v === "list") && ME) loadMy().then(() => { if (view === v) render(); });
 }
 async function refresh(){
@@ -807,7 +807,20 @@ function toggleFav(id){
 }
 
 /* ---------- sheets / detail ---------- */
-function openSheet(id){ document.querySelectorAll(".sheet.open").forEach(s => s.classList.remove("open")); $(id).classList.add("open"); document.body.style.overflow = "hidden"; }
+function openSheet(id){ document.querySelectorAll(".sheet.open").forEach(s => s.classList.remove("open")); $(id).classList.add("open"); document.body.style.overflow = "hidden"; syncGuard(); }
+/* кнопка «Назад» телефона: закрывает окно или возвращает на главную, а не выходит с сайта */
+let guard = false;
+function syncGuard(){
+  const deep = !!document.querySelector(".sheet.open") || view !== "home";
+  if (deep && !guard){ history.pushState({g: 1}, "", location.href); guard = true; }
+}
+window.addEventListener("popstate", () => {
+  guard = false;
+  if (document.querySelector(".sheet.open")) closeSheets();
+  else if (view !== "home") setView("home");
+  else { history.back(); return; }
+  syncGuard();
+});
 function closeSheets(){
   document.querySelectorAll(".sheet.open").forEach(s => s.classList.remove("open")); document.body.style.overflow = "";
   if (location.hash.startsWith("#ad-")) history.replaceState(null, "", location.pathname + location.search);
