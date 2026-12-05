@@ -867,7 +867,7 @@ function openAd(id){
         </div>
       </div>
       ${s?`<div class="box sbx"><div class="seller">${ava(s, 52)}<div><b>${esc(s.name)}</b><span class="muted" style="font-size:14px">На сайте с ${since(s.created_at)}</span></div></div>
-        <button class="slink" data-seller="${a.user_id}">Все объявления продавца (${sCount}) ›</button></div>`:""}
+        <button class="slink" data-seller="${a.user_id}">Все объявления продавца (${sCount}) ›</button></div>`:`<div class="box sbx"><b>📢 Из WhatsApp-группы «Талас алабы»</b><span class="muted" style="display:block;font-size:14px;margin-top:4px">Объявление перенесено из группы. Если оно уже неактуально — нажмите «Пожаловаться», и мы его уберём.</span></div>`}
       <div class="box safe"><h3>Безопасная покупка</h3><ul>
         <li>Встречайтесь днём и в людном месте.</li>
         <li>Осмотрите товар или животное до оплаты.</li>

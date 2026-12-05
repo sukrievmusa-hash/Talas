@@ -1,6 +1,6 @@
 // Талас Базар: приложение открывается и без сети (последняя сохранённая версия страниц).
 // Данные объявлений (Supabase) не кэшируются — всегда свежие.
-const V = "talas-v8";
+const V = "talas-v9";
 const CORE = ["./", "./index.html", "./manifest.json", 
   "./icons/app2-192.png", "./icons/logo2-64.png", "./icons/app2-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
