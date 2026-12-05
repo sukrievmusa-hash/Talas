@@ -963,6 +963,7 @@ async function authSubmit(e){
     store.set("alabasy_token", r.token); ME = r.user; MY = null;
     f.reset(); closeSheets();
     toast(authMode === "reg" ? `Добро пожаловать, ${ME.name}!` : `С возвращением, ${ME.name}!`);
+    if (r.claimed > 0){ try{ ADS = await loadAds(); }catch(_){} setTimeout(() => toast(`Ваши объявления из группы (${r.claimed}) теперь в профиле — их можно изменить`), 2600); }
     await loadMy(); render();
     const then = afterAuth; afterAuth = null; if (then) then();
   }catch(ex){
